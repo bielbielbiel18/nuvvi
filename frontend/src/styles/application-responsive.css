@@ -1,0 +1,472 @@
+.onboarding-aside {
+  padding: 0 0 20px;
+  align-self: start;
+  position: sticky;
+  top: 30px;
+}
+.onboarding-aside .eyebrow {
+  font-size: 9px;
+}
+.onboarding-aside h2 {
+  letter-spacing: -0.05em;
+}
+.onboarding-aside ol {
+  padding: 10px 0;
+  margin-block: 24px;
+}
+.onboarding-aside li {
+  padding: 9px 12px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  gap: 12px;
+}
+.onboarding-aside li.current {
+  background: #e8f2da;
+}
+.onboarding-aside li.current span {
+  background: var(--forest);
+  color: white;
+}
+.onboarding-aside li.done span {
+  background: #e3edda;
+}
+.onboarding-aside li span {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+.onboarding-aside .aside-note {
+  padding-inline: 12px;
+  max-width: 270px;
+}
+.form-card {
+  box-shadow: 0 12px 35px -25px #123d3220;
+}
+.demo-banner {
+  border: 1px solid #dce8cc;
+  background: #eaf3de;
+  border-radius: 999px;
+  justify-content: center;
+  font-size: 11px;
+  padding: 11px 15px;
+}
+.progress-label {
+  font-size: 11px;
+}
+.form-card h1 {
+  font-size: 32px;
+  letter-spacing: -0.045em;
+}
+.form-intro {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.notice {
+  border: 1px solid #e0e8d7;
+  background: #f5f8ef;
+  line-height: 1.85;
+}
+.notice h3 {
+  font-size: 17px;
+}
+.check {
+  font-size: 13px;
+  line-height: 1.8;
+  align-items: flex-start;
+}
+.check input {
+  margin-top: 3px;
+}
+.field {
+  margin-bottom: 25px;
+}
+.field > label,
+.field legend {
+  font-size: 14px;
+}
+.field small,
+.hint {
+  font-size: 11px;
+  line-height: 1.75;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  border-color: #b3c2b2;
+  border-radius: 14px;
+  min-height: 50px;
+  font-size: 16px;
+  padding: 12px 15px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px #e7efd9;
+}
+.choice {
+  border-color: #cbd6c5;
+  border-radius: 14px;
+  font-size: 13px;
+  padding: 14px 16px;
+  min-height: 49px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.choice.selected {
+  background: #edf5e1;
+  border-color: #557c49;
+}
+.choice:hover {
+  background: #f4f8ed;
+}
+.form-actions {
+  padding-top: 25px;
+  margin-top: 29px;
+}
+.form-actions .button {
+  border-radius: 999px;
+}
+.form-footnote {
+  line-height: 1.8;
+  font-size: 10px;
+}
+.agent-summary {
+  background: #eaf3dd;
+  border: 1px solid #d6e4c4;
+  border-radius: 20px;
+}
+.review-title h3 {
+  font-size: 16px;
+}
+.review dl > div {
+  padding-block: 6px;
+  font-size: 12px;
+}
+.review dd {
+  max-width: 60%;
+}
+.error {
+  font-size: 13px;
+  line-height: 1.75;
+  border-radius: 14px;
+}
+.complete-page {
+  padding-block: 60px 80px;
+}
+.complete-header {
+  margin-bottom: 45px;
+}
+.complete-header h1 {
+  font-size: 43px;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+.complete-header .eyebrow {
+  font-size: 9px;
+}
+.success-mark {
+  width: 53px;
+  height: 53px;
+  background: var(--lime);
+  box-shadow: 0 0 0 9px #edf5df;
+  margin-bottom: 32px;
+}
+.complete-grid .form-card {
+  padding: 34px;
+}
+.complete-grid h2 {
+  font-size: 31px;
+  line-height: 1.25;
+}
+.conversation-panel {
+  background: #f6f9f1;
+}
+.complete-grid p {
+  font-size: 14px;
+}
+.preference-tags {
+  gap: 8px;
+}
+.preference-tags span {
+  border: 1px solid #dce7d0;
+  background: #edf5e2;
+  font-size: 11px;
+  padding: 7px 12px;
+}
+.link-status {
+  border: 1px solid #dfe9d4;
+  background: #edf4e4;
+  border-radius: 16px;
+  font-size: 12px !important;
+}
+.live-chat .bubble {
+  font-size: 13px;
+  border-radius: 3px 18px 18px 18px;
+}
+.live-chat .bubble.user {
+  border-radius: 18px 3px 18px 18px;
+}
+.data-controls {
+  border-radius: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 25px 30px;
+  margin-top: 24px;
+}
+.data-controls .actions {
+  gap: 20px;
+}
+.data-controls h3 {
+  font-size: 18px;
+}
+.data-controls p {
+  font-size: 12px;
+}
+.delete-confirm {
+  background: #fff7f4;
+  border-radius: 16px;
+}
+.legal {
+  padding-block: 55px 80px;
+}
+.legal .notice {
+  border-radius: 20px;
+}
+.legal h1 {
+  line-height: 1.22;
+  font-size: 44px;
+}
+.legal h2 {
+  font-size: 25px;
+}
+.legal p {
+  font-size: 15px;
+}
+@media (max-width: 1050px) {
+  .onboarding-shell {
+    grid-template-columns: 240px minmax(0, 680px);
+    gap: 35px;
+  }
+  .onboarding-aside h2 {
+    font-size: 29px;
+  }
+  .form-card {
+    padding: 30px;
+  }
+  .complete-grid {
+    gap: 18px;
+  }
+  .complete-grid .form-card {
+    padding: 28px;
+  }
+  .complete-header h1 {
+    font-size: 38px;
+  }
+  .complete-grid h2 {
+    font-size: 28px;
+  }
+  .complete-grid .pill {
+    font-size: 8px;
+  }
+  .complete-grid .button {
+    font-size: 12px;
+  }
+  .review dl > div {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .onboarding-shell {
+    display: block;
+    padding-block: 30px 50px;
+    max-width: 680px;
+  }
+  .onboarding-aside {
+    display: none;
+  }
+  .form-column {
+    min-width: 0;
+  }
+  .demo-banner {
+    font-size: 9px;
+    padding: 11px 10px;
+    gap: 7px;
+  }
+  .progress-label {
+    margin-top: 22px;
+    font-size: 10px;
+  }
+  progress {
+    margin-bottom: 22px;
+  }
+  .form-card {
+    padding: 27px 20px;
+    border-radius: 24px;
+  }
+  .form-card h1 {
+    font-size: 28px;
+    line-height: 1.23;
+  }
+  .form-intro {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .notice {
+    padding: 18px;
+    font-size: 12px;
+  }
+  .notice h3 {
+    font-size: 16px;
+  }
+  .check {
+    font-size: 12px;
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .two-fields {
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .field {
+    margin-bottom: 23px;
+  }
+  .field > label,
+  .field legend {
+    font-size: 13px;
+  }
+  .field input[type="time"] {
+    padding: 12px 10px;
+  }
+  .field small,
+  .hint {
+    font-size: 10px;
+  }
+  .choice {
+    font-size: 12px;
+    padding: 12px;
+    gap: 9px;
+  }
+  .options {
+    gap: 8px;
+  }
+  .form-actions {
+    gap: 10px;
+    padding-top: 22px;
+  }
+  .form-actions .button {
+    padding: 13px 17px;
+    font-size: 12px;
+    gap: 10px;
+    min-width: 0;
+  }
+  .form-actions > .button:last-child {
+    min-width: 0;
+  }
+  .form-footnote {
+    font-size: 9px;
+  }
+  .agent-summary {
+    padding: 21px 18px;
+    border-radius: 18px;
+  }
+  .agent-summary h3 {
+    font-size: 18px;
+  }
+  .agent-summary p {
+    font-size: 12px;
+  }
+  .agent-summary .eyebrow {
+    font-size: 8px;
+  }
+  .review-title h3 {
+    font-size: 16px;
+  }
+  .review dl > div {
+    gap: 12px;
+    font-size: 11px;
+  }
+  .review dd {
+    max-width: 58%;
+  }
+  .review dt {
+    max-width: 46%;
+    flex-shrink: 1;
+  }
+  .complete-page {
+    padding-block: 40px 50px;
+  }
+  .complete-header h1 {
+    font-size: 30px;
+    letter-spacing: -0.05em;
+  }
+  .complete-header p {
+    font-size: 13px;
+  }
+  .complete-header .eyebrow {
+    font-size: 8px;
+  }
+  .complete-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .complete-grid .form-card {
+    padding: 28px 21px;
+  }
+  .complete-grid h2 {
+    font-size: 28px;
+  }
+  .complete-grid p {
+    font-size: 13px;
+  }
+  .complete-grid .pill {
+    font-size: 8px;
+  }
+  .complete-grid .button {
+    font-size: 12px;
+  }
+  .live-chat .bubble {
+    font-size: 12px;
+    margin-inline: 0;
+  }
+  .chat-topics {
+    gap: 6px;
+  }
+  .chat-topics .button {
+    font-size: 10px;
+    padding-inline: 12px;
+  }
+  .data-controls {
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+  .data-controls .actions {
+    gap: 16px;
+  }
+  .data-controls .button {
+    font-size: 12px;
+    padding-inline: 19px;
+  }
+  .delete-confirm {
+    padding: 16px;
+  }
+  .delete-confirm .button {
+    margin-right: 7px;
+  }
+  .legal {
+    padding-block: 35px 55px;
+  }
+  .legal h1 {
+    font-size: 34px;
+  }
+  .legal h2 {
+    font-size: 23px;
+  }
+  .legal p {
+    font-size: 14px;
+  }
+}

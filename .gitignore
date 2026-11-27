@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+tmp/
+test-results/
+playwright-report/
+*.tsbuildinfo

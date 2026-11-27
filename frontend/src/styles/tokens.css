@@ -1,0 +1,15 @@
+/* Transcrição do manual, página 4. Pasta 05_Interface não recebida. */
+:root {
+  --forest: #123d32;
+  --emerald: #19b87a;
+  --lime: #c5f36b;
+  --natural: #f7faf5;
+  --graphite: #142420;
+  --apricot: #ff9b54;
+  --muted: #52665e;
+  --line: #d9e3d7;
+  --error: #a12626;
+  --radius: 24px;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-ui: "Inter", sans-serif;
+}
