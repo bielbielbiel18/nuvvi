@@ -1,0 +1,26 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../**/*.{ts,tsx}";
+@theme inline {
+  --color-background: var(--natural);
+  --color-foreground: var(--graphite);
+  --color-primary: var(--forest);
+  --color-primary-foreground: white;
+  --color-secondary: var(--lime);
+  --color-secondary-foreground: var(--graphite);
+  --color-accent: var(--lime);
+  --color-accent-foreground: var(--graphite);
+  --color-muted: var(--natural);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: var(--error);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--forest);
+  --color-card: white;
+  --color-card-foreground: var(--graphite);
+  --color-popover: white;
+  --color-popover-foreground: var(--graphite);
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-title);
+}

@@ -1,0 +1,17 @@
+# Bibliotecas para a próxima fase
+
+A base é React 19, TypeScript, Vite e Tailwind 4. O CLI shadcn resolveu os aliases, o CSS do projeto, o estilo new-york/Radix e o conjunto Lucide. A lista de componentes instalados está vazia por escolha de escopo. As opções abaixo foram avaliadas pela documentação, sem ensaio de todos os componentes. O build desta fase valida a integração das ferramentas.
+
+| Fonte | Prioridade e dependências a conferir | Licença e escopo gratuito |
+|---|---|---|
+| [shadcn/ui para Vite](https://ui.shadcn.com/docs/installation/vite) | Primeira escolha para dialog, campo, seleção e navegação. TSX, Tailwind e primitivas conforme o item. | [MIT](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md). |
+| [React Bits](https://reactbits.dev/get-started/installation) | Hero e fundos. Preferir variante TS/Tailwind. Verificar WebGL, Three ou GSAP por efeito e custo em mobile. | [MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md). Usar catálogo gratuito. |
+| [Magic UI](https://magicui.design/docs) | Microinterações, bordas e destaques. React, Tailwind e frequentemente Motion. | [MIT do repositório aberto](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md). Templates Pro ficam fora da seleção. |
+| [Aceternity UI](https://ui.aceternity.com/components) | Seções da landing. React, Tailwind, Motion e deps por componente. Adaptar exemplos com next/image ou next/link para Vite. | Oferta mista. Licença uniforme para redistribuição de todas as peças gratuitas não confirmada. Selecionar apenas itens com termos explícitos. |
+| [Motion Primitives](https://motion-primitives.com/) | Transições entre perguntas, saída/entrada e feedback. React, Motion e Tailwind. Controlar foco e movimento reduzido. | [MIT](https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md) para o código aberto. |
+| [21st.dev](https://21st.dev/) | Descoberta complementar. Inspecionar TSX, dependências, imagens e imports de framework por autor. | Direitos variam por item. A licença do código da plataforma não autoriza todo conteúdo do marketplace. [Termos](https://21st.dev/terms). |
+| [Cult UI](https://cult-ui.com/) | Alternativa para componente específico. React e Tailwind, verificar acoplamento a Next ou outros pacotes. | [MIT do repositório aberto](https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md). |
+| [Animate UI](https://animate-ui.com/) | Primitiva animada quando shadcn e Motion não cobrirem o comportamento necessário. Revisar dependências de movimento e primitivas. | [MIT + Commons Clause](https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md). |
+| [Libraries.dev](https://libraries.dev/skill) | Efeito React isolado como borda ou transição. Revisar CSS, Canvas/WebGL e browser APIs do pacote escolhido. | [Licença do código](https://github.com/Jakubantalik/Libraries.dev/blob/main/LICENSE). Somente efeitos gratuitos. Modelos possuem licença própria e IA local fica fora do produto. |
+
+Na próxima fase, pesquise a peça com o CLI local a partir de frontend. Por exemplo, `npm run ui -- view button` permite revisar arquivos e dependências antes de adicionar. Registre a origem e a licença do item incorporado. Para um componente que dependa de Next, confirme que o comportamento equivalente funciona com React Router e Vite. Teste com navegação por teclado, viewport estreita e movimento reduzido. Um controle deve ter uma implementação compartilhada.

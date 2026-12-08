@@ -1,4 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { NuvviAvatar } from "../../components/nuvvi-avatar/NuvviAvatar";
+import {
+  ShieldCheck,
+  UserRound,
+  Sprout,
+  Clock,
+  Droplet,
+  Leaf,
+  Footprints,
+  MessageCircle,
+  ListChecks,
+} from "lucide-react";
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../../api";
 import { Check, Input, Multi, Select } from "../../components/Fields";
@@ -14,11 +34,83 @@ import {
 } from "./model";
 import { Review } from "./Review";
 
+function flattenQuestions(nodes: ReactNode): ReactNode[] {
+  return Children.toArray(nodes).flatMap((node) => {
+    if (
+      isValidElement<{ children?: ReactNode; className?: string }>(node) &&
+      (node.type === Fragment || node.props.className === "two-fields")
+    )
+      return flattenQuestions(node.props.children);
+    return [node];
+  });
+}
+function Questions({
+  children,
+  expanded,
+  toggle,
+}: {
+  children: ReactNode;
+  expanded: boolean;
+  toggle: () => void;
+}) {
+  const [index, setIndex] = useState(0);
+  const focus = useRef<HTMLDivElement>(null);
+  const items = flattenQuestions(children);
+  const notes = items.filter(
+    (node) => isValidElement(node) && node.type === "p",
+  );
+  const fields = items.filter((node) => !notes.includes(node));
+  const at = Math.min(index, fields.length - 1);
+  useEffect(() => {
+    if (index) focus.current?.focus();
+  }, [index]);
+  return (
+    <>
+      <button type="button" className="text-link" onClick={toggle}>
+        {expanded ? "Mostrar uma pergunta por vez" : "Ver etapa completa"}
+      </button>
+      {notes}
+      {expanded ? (
+        fields
+      ) : (
+        <>
+          <div ref={focus} tabIndex={-1} className="question-focus">
+            <small>
+              Pergunta {at + 1} de {fields.length}
+            </small>
+            {fields[at]}
+          </div>
+          {at > 0 && (
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => setIndex(at - 1)}
+            >
+              Pergunta anterior
+            </button>
+          )}
+          {at < fields.length - 1 && (
+            <button
+              type="button"
+              data-next-question
+              className="button"
+              onClick={() => setIndex(at + 1)}
+            >
+              Próxima pergunta →
+            </button>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
 export default function Onboarding() {
   const [params] = useSearchParams(),
     editing = params.get("editar") === "1";
   const [p, setP] = useState<Answers>({ ...initial });
   const [step, setStep] = useState(0);
+  const [expanded, setExpanded] = useState(editing);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(!editing);
@@ -62,6 +154,7 @@ export default function Onboarding() {
   async function next() {
     const message = validateStep(step, p);
     if (message) {
+      if (step > 0 && step < 8) setExpanded(true);
       fail(message);
       return;
     }
@@ -128,6 +221,17 @@ export default function Onboarding() {
       onChange={(v) => setP((prev) => ({ ...prev, [k]: v }))}
     />
   );
+  const StepIcon = [
+    ShieldCheck,
+    UserRound,
+    Sprout,
+    Clock,
+    Droplet,
+    Leaf,
+    Footprints,
+    MessageCircle,
+    ListChecks,
+  ][step];
   return (
     <div className="onboarding-shell shell">
       <aside className="onboarding-aside">
@@ -174,12 +278,42 @@ export default function Onboarding() {
         </div>
         <progress value={step} max={8} aria-label="Progresso do questionário" />
         <form
-          className="form-card"
+          key={step}
+          className="form-card vital-step"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!busy && ready) void next();
+            const advance = e.currentTarget.querySelector<HTMLButtonElement>(
+              "[data-next-question]",
+            );
+            if (advance) advance.click();
+            else if (!busy && ready) void next();
           }}
         >
+            <div className={busy ? "mascot-guide mascot-saving" : "mascot-guide"}>
+              <NuvviAvatar
+                material="fluffy"
+                state={busy ? "working" : error ? "blocked" : !ready ? "thinking" : "waiting"}
+                lookAt={{ x: 0, y: 0.7 }}
+              />
+              <strong>
+                {
+                  [
+                    "Oi! Eu sou a Nuvvi. Vamos nos conhecer?",
+                    "Como posso chamar você?",
+                    "Quero entender o que você deseja conquistar.",
+                    "Vamos conhecer sua rotina?",
+                    "Me conte sobre a água no seu dia.",
+                    "Me conte sobre seus hábitos alimentares.",
+                    "Como é seu dia em movimento?",
+                    "Como você prefere que eu converse com você?",
+                    "Vamos conferir suas escolhas?",
+                  ][step]
+                }
+              </strong>
+            </div>
+          <div className="step-glyph" aria-hidden="true">
+            <StepIcon />
+          </div>
           <h1 tabIndex={-1} ref={heading}>
             {stepTitles[step]}
           </h1>
@@ -246,7 +380,10 @@ export default function Onboarding() {
             </>
           )}
           {step === 1 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               {input(
                 "display_name",
                 "Como podemos chamar você? (opcional)",
@@ -266,10 +403,13 @@ export default function Onboarding() {
                 Usamos o fuso para interpretar os horários que você escolher.
                 Sua elegibilidade 18+ já foi confirmada.
               </p>
-            </>
+            </Questions>
           )}
           {step === 2 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               <fieldset className="field choices">
                 <legend>Seu objetivo principal</legend>
                 <div className="options vertical">
@@ -310,10 +450,13 @@ export default function Onboarding() {
                 "Outros objetivos (opcional)",
                 goals.filter((g) => g !== p.primary_goal && g !== "outro"),
               )}
-            </>
+            </Questions>
           )}
           {step === 3 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               {select("routine", "Como é o seu dia?", [
                 "trabalho",
                 "estudo",
@@ -377,10 +520,13 @@ export default function Onboarding() {
                 ["manhã", "tarde", "noite"],
               )}
               {multi("active_days", "Dias mais ativos (opcional)", days)}
-            </>
+            </Questions>
           )}
           {step === 4 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               {select("meals", "Quantidade usual de refeições", [
                 "varia",
                 "1",
@@ -425,10 +571,13 @@ export default function Onboarding() {
                 "compras",
                 "lembrar da água",
               ])}
-            </>
+            </Questions>
           )}
           {step === 5 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               <p className="notice compact">
                 Responda apenas sobre gostos pessoais, com dados fictícios. Não
                 informe alergias, restrições médicas ou condições de saúde.
@@ -475,10 +624,13 @@ export default function Onboarding() {
                 "não",
                 "às vezes",
               ])}
-            </>
+            </Questions>
           )}
           {step === 6 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               <Check
                 label="Pratico alguma atividade física."
                 checked={p.exercise}
@@ -508,10 +660,13 @@ export default function Onboarding() {
                 Essas escolhas servem apenas para organizar a rotina. Não
                 geramos orientações clínicas de treino ou alimentação.
               </p>
-            </>
+            </Questions>
           )}
           {step === 7 && (
-            <>
+            <Questions
+              expanded={expanded}
+              toggle={() => setExpanded(!expanded)}
+            >
               {select("tone", "Tom da conversa", [
                 "leve",
                 "direto",
@@ -573,7 +728,7 @@ export default function Onboarding() {
                 consentimento operacional e custos do canal oficial serão
                 avaliados antes da ativação.
               </p>
-            </>
+            </Questions>
           )}
           {step === 8 && (
             <>
@@ -616,6 +771,15 @@ export default function Onboarding() {
             </div>
           )}
           {!ready && !error && <p role="status">Carregando seu perfil…</p>}
+          {busy && (
+            <div className="vital-processing" role="status">
+
+              <div>
+                <strong>Preparando sua Nuvvi...</strong>
+                <p>Salvando o perfil e suas preferências.</p>
+              </div>
+            </div>
+          )}
           <div className="form-actions">
             {step > 0 && (
               <button

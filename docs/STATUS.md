@@ -18,3 +18,15 @@ Revisão visual: menu em cápsula, nova composição da landing, prévia interat
 ## Retomada
 
 Ler README, DECISIONS e TESTING. Conferir portas/processos antes de iniciar. Não presumir que os serviços permaneceram ligados. Usar `scripts/dev.ps1` ou o Python do virtualenv executando `scripts/dev.py`. Não incluir banco, virtualenv, node_modules, traces ou segredos no Git.
+
+## 30/11/2026 · Preparação de UI/UX
+
+Quatro skills de projeto instaladas e reconhecidas pelo Codex. Três skills Vercel reutilizadas no perfil local. Tailwind, shadcn, Motion, Lucide, React Hook Form, Zod, ESLint e Prettier preparados no frontend npm existente. A configuração de marca usa os tokens originais e preserva as telas. Build, árvore npm, 26 testes Python, 8 testes Vitest e 6 testes Playwright aprovados. Dois apontamentos legados de tipagem registrados na baseline do lint. Detalhes em [SKILLS](SKILLS.md), [UI_LIBRARIES](UI_LIBRARIES.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md) e [DEPENDENCIES](DEPENDENCIES.md). A implementação visual aguarda autorização.
+
+## Redesign visual de 03/12/2026
+
+A implementação autorizada inclui a landing, a conversa demonstrativa, o questionário progressivo e a conclusão. Consulte o [relatório com as capturas comparativas](VITAL_INTELLIGENCE.md).
+## 04/12/2026 · Mascote
+Skill generate-avatar instalada em .agents/skills, motor MIT open-bot-avatar 0.5.2 integrado. Geometria aprovada pelo validador oficial strict. Consulte MASCOT.md e RESUME.md para reprodução e evidências.
+
+Validação final do mascote: 9 testes Vitest, 7 fluxos Playwright, ESLint, TypeScript e build aprovados. A suíte de navegador usou limite de 120 s por teste.

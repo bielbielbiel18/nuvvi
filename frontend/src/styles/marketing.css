@@ -1175,7 +1175,7 @@
 }
 @keyframes soft-enter {
   from {
-    opacity: 0.2;
+    opacity: 1;
     translate: 0 12px;
   }
   to {
@@ -1892,3 +1892,4 @@
     font-size: 11px;
   }
 }
+

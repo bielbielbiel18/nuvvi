@@ -19,6 +19,9 @@ import Landing from "./pages/Landing";
 const Onboarding = lazy(() => import("./features/onboarding/Onboarding"));
 const Complete = lazy(() => import("./pages/Complete"));
 const Legal = lazy(() => import("./pages/Legal"));
+const Mascot = import.meta.env.DEV
+  ? lazy(() => import("./pages/Mascot"))
+  : null;
 function App() {
   const location = useLocation();
   useEffect(() => {
@@ -52,6 +55,7 @@ function App() {
           }
         >
           <Routes>
+            {Mascot && <Route path="/dev/mascot" element={<Mascot />} />}
             <Route path="/" element={<Landing />} />
             <Route path="/comecar" element={<Onboarding />} />
             <Route path="/pronto" element={<Complete />} />

@@ -1,3 +1,4 @@
+import { NuvviAvatar } from "../components/nuvvi-avatar/NuvviAvatar";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
@@ -66,15 +67,17 @@ export default function Complete() {
       ) : (
         <>
           <div className="complete-header">
+            <NuvviAvatar
+              state="done"
+              mood="happy"
+              size={110}
+              lookAt={{ x: 0, y: 0.5 }}
+            />
             <span className="success-mark" aria-hidden="true">
               ✓
             </span>
-            <span className="eyebrow">SEU PRIMEIRO PASSO ESTÁ SALVO</span>
-            <h1>
-              Seu perfil de
-              <br />
-              demonstração está pronto!
-            </h1>
+            <span className="eyebrow">PERFIL DE DEMONSTRAÇÃO SALVO</span>
+            <h1>Sua Nuvvi está pronta!</h1>
             <p>
               {data.profile.display_name
                 ? `${data.profile.display_name}, suas`
@@ -143,7 +146,7 @@ export default function Complete() {
                   >
                     {status === "pending" || status === "expired"
                       ? "Gerar novo código"
-                      : "Preparar simulação"}
+                      : "Começar pelo WhatsApp · simulação"}
                   </button>
                   {status === "pending" && token && (
                     <button

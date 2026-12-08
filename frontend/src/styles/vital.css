@@ -1,0 +1,888 @@
+.header {
+  position: sticky;
+  top: 0;
+  padding: 6px 0;
+  background: var(--natural);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  min-height: 54px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 4px 0;
+  border-radius: 0;
+}
+.nav .logo {
+  width: 105px;
+}
+.nav nav > a:not(.button) {
+  text-underline-offset: 6px;
+}
+.nav .button {
+  min-height: 42px;
+}
+section[id],
+div[id="demonstracao"] {
+  scroll-margin-top: 88px;
+}
+.vital-hero {
+  background: radial-gradient(
+    ellipse at 85% 42%,
+    #476744 0%,
+    #214e3b 27%,
+    #123d32 55%,
+    #0e3028 100%
+  );
+  color: #f7faf5;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+}
+.vital-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(555px, 44vw, 710px);
+  position: relative;
+}
+.vital-copy {
+  position: relative;
+  z-index: 2;
+  padding: 50px 0;
+}
+.vital-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.vital-hero .vital-label {
+  color: #d5e9c8;
+}
+.vital-label .live-dot {
+  background: var(--lime);
+}
+.vital-copy h1 {
+  font-size: clamp(60px, 5.8vw, 98px);
+  line-height: 0.99;
+  letter-spacing: -0.068em;
+  font-weight: 500;
+  color: inherit;
+  margin: 26px 0 24px;
+  max-width: 10em;
+}
+.vital-copy h1 em {
+  color: var(--lime);
+  font-style: normal;
+  display: block;
+}
+.vital-copy > p {
+  max-width: 450px;
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.55;
+  color: #e0eadf;
+}
+.vital-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.vital-actions > a:not(.button) {
+  color: white;
+  font-size: 13px;
+  text-underline-offset: 5px;
+}
+.vital-actions .button {
+  background: var(--lime);
+  color: var(--forest);
+}
+.vital-scene {
+  position: relative;
+  height: clamp(495px, 39vw, 630px);
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  isolation: isolate;
+}
+.scene-orbit {
+  position: absolute;
+  width: 120%;
+  height: 48%;
+  border: 1px solid #c9f39255;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+.orbit-two {
+  width: 83%;
+  height: 73%;
+  transform: rotate(39deg);
+  border-style: dashed;
+  opacity: 0.38;
+}
+.vital-phone {
+  width: clamp(208px, 17vw, 275px);
+  border: 4px solid #668072;
+  outline: 1px solid #bbccba;
+  border-radius: 32px;
+  box-shadow:
+    6px 5px 0 #18352c,
+    15px 27px 32px #09221966;
+  background: #f5f6ec;
+  color: var(--graphite);
+  transform: rotateY(calc(-11deg + var(--tilt, 0deg))) rotateZ(8deg);
+  transition: transform 0.35s ease-out;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.phone-status,
+.phone-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #153e32;
+  color: #f2f6e9;
+  padding: 9px 15px;
+  font-size: 10px;
+}
+.phone-status i {
+  width: 54px;
+  height: 10px;
+  background: #08251d;
+  border-radius: 10px;
+}
+.phone-status span {
+  display: flex;
+  gap: 3px;
+}
+.phone-brand {
+  padding: 12px 15px 18px;
+}
+.phone-brand img {
+  width: 81px;
+}
+.phone-brand span {
+  font-size: 9px;
+  border: 1px solid #93ac97;
+  border-radius: 22px;
+  padding: 2px 6px;
+}
+.phone-body {
+  padding: 12px 13px 30px;
+  min-height: 257px;
+  background: radial-gradient(ellipse at 5% 0%, #dbe8c6, transparent 70%);
+}
+.phone-day {
+  text-align: center;
+  font-size: 11px;
+  color: #52665e;
+}
+.phone-sent,
+.phone-received {
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 11px 13px;
+  max-width: 90%;
+  color: var(--forest);
+  box-shadow: 0 1px 0 #133d3217;
+}
+.phone-sent {
+  background: #daf3ac;
+  margin: 14px 0 14px auto;
+  border-radius: 16px 16px 3px 16px;
+}
+.phone-sent svg {
+  vertical-align: middle;
+}
+.phone-received {
+  background: #fff;
+  margin: 0 auto 15px 0;
+  border-radius: 16px 16px 16px 3px;
+}
+.phone-water {
+  background: #1f4d3d;
+  color: #e4f5cb;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.phone-water div {
+  display: grid;
+}
+.phone-water small {
+  font-size: 10px;
+}
+.phone-water strong {
+  font-size: 15px;
+}
+.phone-water span {
+  margin-left: auto;
+}
+.phone-home {
+  width: 58px;
+  height: 4px;
+  background: #364b41;
+  border-radius: 4px;
+  margin: 10px auto;
+}
+.scene-leaf {
+  position: absolute;
+  filter: drop-shadow(8px 20px 13px #132c2b44);
+}
+.leaf-back {
+  width: 69%;
+  top: 1%;
+  right: -8%;
+  transform: rotate(15deg);
+}
+.leaf-front {
+  width: 53%;
+  left: -1%;
+  bottom: 2%;
+  transform: rotate(-19deg);
+  z-index: 3;
+  pointer-events: none;
+}
+.scene-droplet,
+.scene-seed,
+.processing-core {
+  position: absolute;
+  box-shadow:
+    inset -5px -6px 12px #203c2633,
+    6px 10px 22px #122d2838;
+}
+.scene-droplet {
+  width: 44px;
+  height: 54px;
+  left: 18%;
+  top: 17%;
+  border-radius: 65% 20% 65% 55%;
+  transform: rotate(-21deg);
+  background: radial-gradient(
+    at 33% 28%,
+    #f4fff4 0%,
+    #8ec7a9 14%,
+    #246c55 60%,
+    #bdedd4 100%
+  );
+}
+.scene-seed {
+  width: 50px;
+  height: 62px;
+  right: 13%;
+  bottom: 13%;
+  border-radius: 58% 50% 60% 42%;
+  transform: rotate(40deg);
+  background: radial-gradient(at 25% 23%, #ffe4b5, #ffac62 35%, #ab612f 88%);
+}
+.vital-section-title h2,
+.channel-demo h2 {
+  font-size: clamp(36px, 4.2vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 12px 0 24px;
+  color: var(--forest);
+}
+.vital-journey,
+.vital-resources,
+.vital-profile-section {
+  padding-block: clamp(50px, 5.5vw, 88px);
+}
+.vital-journey ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  list-style: none;
+  gap: 18px;
+}
+.vital-journey li {
+  position: relative;
+  border-top: 1px solid #b3c7ad;
+  padding: 15px 8px 0 0;
+}
+.vital-journey li:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48815e;
+}
+.vital-journey li > span {
+  font: 600 12px var(--font-ui);
+  color: #4e6750;
+}
+.vital-journey h3 {
+  font-size: 20px;
+  margin: 10px 0 7px;
+}
+.vital-journey p,
+.tile p,
+.channel-demo p {
+  line-height: 1.55;
+}
+.vital-journey p {
+  font-size: 14px;
+  margin: 0;
+  max-width: 26ch;
+  color: #405b4e;
+}
+.vital-resources {
+  padding-top: 20px;
+}
+.vital-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 225px;
+  padding: clamp(18px, 2vw, 34px);
+  background: #edf2e5;
+  color: var(--forest);
+  border: 1px solid #dce5d5;
+}
+.tile h3 {
+  font-size: clamp(23px, 2.2vw, 34px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  margin: 0;
+  color: inherit;
+}
+.tile small {
+  font-size: 12px;
+  font-weight: 600;
+}
+.tile button,
+.tile a {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 5px 0;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tile svg {
+  width: 20px;
+}
+.tile-chat {
+  grid-column: span 3;
+  background: #174535;
+  color: #f2f7e8;
+}
+.tile-chat h3 {
+  color: #d8f597;
+}
+.mini-dialog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f6de;
+  color: #214130;
+  padding: 11px 16px;
+  border-radius: 18px 18px 18px 2px;
+  width: fit-content;
+  font-size: 14px;
+}
+.tile-water {
+  grid-column: span 3;
+  background: #e4efe8;
+}
+.water-glasses {
+  display: flex;
+  gap: 7px;
+}
+.water-glasses svg {
+  width: 33px;
+  height: 36px;
+  transition: fill 0.2s;
+}
+.tile-food {
+  grid-column: span 4;
+  background: #fff1dc;
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  align-items: center;
+}
+.tile-food h3 {
+  margin-top: 15px;
+}
+.tile-food p {
+  font-size: 14px;
+  max-width: 28ch;
+}
+.dish {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 9px solid #fffdf3;
+  box-shadow:
+    1px 6px 12px #84695535,
+    inset 0 0 0 3px #e3d6be;
+  background:
+    radial-gradient(ellipse at 62% 62%, #703f2f 3%, transparent 4%),
+    radial-gradient(ellipse at 56% 67%, #86543b 6%, transparent 7%),
+    radial-gradient(ellipse at 70% 59%, #9e6a44 8%, transparent 9%),
+    repeating-radial-gradient(
+      ellipse at 50% 33%,
+      #f1ddb5 0 3px,
+      #f7e9ce 4px 6px
+    );
+  display: grid;
+  place-items: center;
+}
+.dish svg {
+  width: 80%;
+  transform: rotate(-30deg);
+}
+.routine-row,
+.memory-map {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.routine-row {
+  border-top: 1px solid #bccdb6;
+  padding-top: 10px;
+}
+.routine-row svg {
+  margin-left: auto;
+}
+.tile-person {
+  grid-column: span 2;
+  background: #d7eea9;
+}
+.tile-memory {
+  grid-column: span 4;
+}
+.memory-map {
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(#92ad8d, #92ad8d) center/72% 1px no-repeat;
+}
+.memory-map span,
+.memory-map svg {
+  border: 1px solid #b8c9ae;
+  border-radius: 99px;
+  background: #f7faef;
+  padding: 8px 12px;
+}
+.memory-map svg {
+  width: 46px;
+  height: 46px;
+}
+.channel-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  background: #e9efdd;
+  border-radius: 30px;
+  padding: clamp(24px, 5vw, 76px);
+}
+.channel-demo h2 {
+  font-size: clamp(32px, 3.7vw, 55px);
+}
+.channel-demo > div > p {
+  max-width: 39ch;
+}
+.scenario-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.scenario-switch button {
+  border: 1px solid #aebda1;
+  border-radius: 30px;
+  background: #f7faee;
+  color: var(--forest);
+  min-height: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.scenario-switch button[aria-pressed="true"] {
+  background: var(--forest);
+  color: white;
+}
+.channel-screen {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fcfdf6;
+  border: 1px solid #cad7bf;
+  min-height: 290px;
+}
+.channel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border-bottom: 1px solid #dce5d5;
+}
+.channel-head img {
+  width: 40px;
+}
+.channel-head strong,
+.channel-head small {
+  display: block;
+}
+.channel-head small {
+  font-size: 12px;
+  color: #52665e;
+}
+.channel-log {
+  padding: 14px 19px;
+}
+.channel-log .phone-received {
+  background: #edf2e3;
+  animation: vital-in 0.25s both;
+}
+.typing {
+  display: flex;
+  gap: 4px;
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #55785d;
+  animation: vital-pulse 0.6s alternate infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.vital-profile-section .experience-wrap {
+  margin-top: 35px;
+}
+.vital-profile-section .preview-caption {
+  display: none;
+}
+.onboarding-aside {
+  top: 86px;
+}
+.step-glyph {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: #eaf3d6;
+  color: var(--forest);
+  border-radius: 17px 22px 16px 9px;
+  margin-bottom: 19px;
+}
+.vital-step {
+  border-top: 3px solid #97c579;
+  animation: vital-in 0.24s ease-out;
+}
+.onboarding-shell progress::-webkit-progress-value {
+  transition: width 0.24s;
+}
+.choice.selected {
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+.vital-processing {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 15px;
+  background: #edf4dd;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 18px 0;
+}
+.processing-core {
+  position: static;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 60% 40% 65% 35%;
+  background: radial-gradient(at 30% 25%, #e5fab6, #549967 65%, #123d32);
+  animation: vital-pulse 0.8s alternate infinite;
+}
+.vital-processing p {
+  margin: 0;
+}
+.complete-header {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 96% 0%, #527145, #123d32 65%);
+  border-radius: 26px;
+  padding: clamp(26px, 5vw, 72px);
+  color: white;
+}
+.complete-header h1,
+.complete-header .eyebrow,
+.complete-header p {
+  color: inherit;
+}
+.complete-header h1 {
+  font-size: clamp(38px, 5vw, 75px);
+}
+.complete-header .success-mark {
+  color: var(--forest);
+  background: var(--lime);
+}
+.legal {
+  border-top: 3px solid #a4c884;
+}
+.vital-actions a:hover,
+.tile a:hover {
+  text-underline-offset: 7px;
+}
+@keyframes vital-in {
+  from {
+    opacity: 0.72;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vital-pulse {
+  to {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .vital-copy {
+    animation: vital-in 0.65s ease-out;
+  }
+  .leaf-front {
+    animation: vital-leaf 3s ease-out both;
+  }
+  @keyframes vital-leaf {
+    from {
+      transform: translateY(13px) rotate(-24deg);
+    }
+    to {
+      transform: rotate(-19deg);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .vital-hero-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vital-copy h1 {
+    font-size: clamp(46px, 7vw, 61px);
+  }
+  .vital-phone {
+    width: 211px;
+  }
+  .vital-scene {
+    height: 455px;
+  }
+  .tile {
+    grid-column: span 3;
+  }
+  .tile-food {
+    grid-template-columns: 1fr;
+  }
+  .dish {
+    width: 92px;
+    justify-self: end;
+  }
+  .channel-demo {
+    gap: 24px;
+  }
+  .onboarding-aside {
+    position: static;
+  }
+}
+@media (max-width: 700px) {
+  .header {
+    padding-block: 5px;
+  }
+  .nav {
+    padding: 2px 0;
+    min-height: 48px;
+  }
+  .nav .logo {
+    width: 88px;
+  }
+  .nav nav.open {
+    top: 57px;
+  }
+  .vital-hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .vital-copy {
+    padding: 36px 0 0;
+  }
+  .vital-copy h1 {
+    font-size: clamp(48px, 11.7vw, 70px);
+    margin: 15px 0;
+  }
+  .vital-copy > p {
+    font-size: 16px;
+    margin: 0;
+    max-width: 38ch;
+  }
+  .vital-actions {
+    margin-top: 19px;
+    gap: 14px;
+  }
+  .vital-actions .button {
+    padding-inline: 15px;
+  }
+  .vital-actions > a:not(.button) {
+    font-size: 12px;
+  }
+  .vital-scene {
+    height: 352px;
+    width: min(100%, 420px);
+    margin: auto;
+  }
+  .vital-phone {
+    width: 208px;
+    transform: scale(0.81) rotate(7deg);
+  }
+  .leaf-back {
+    top: 2%;
+    right: 0;
+    width: 55%;
+  }
+  .leaf-front {
+    width: 45%;
+    left: 6%;
+    bottom: 3%;
+  }
+  .scene-droplet {
+    left: 18%;
+    top: 14%;
+    width: 26px;
+    height: 34px;
+  }
+  .scene-seed {
+    width: 32px;
+    height: 40px;
+  }
+  .vital-journey ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .vital-journey h3 {
+    font-size: 18px;
+  }
+  .vital-bento {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tile {
+    grid-column: auto;
+    min-height: 185px;
+    border-radius: 19px;
+    padding: 16px;
+  }
+  .tile-chat,
+  .tile-food,
+  .tile-memory {
+    grid-column: 1/-1;
+  }
+  .tile-chat {
+    min-height: 170px;
+  }
+  .tile-food {
+    grid-template-columns: 1fr 34%;
+  }
+  .tile-person {
+    grid-column: 1/-1;
+    min-height: 150px;
+  }
+  .tile-water {
+    grid-row: span 1;
+  }
+  .tile-routine {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .tile small {
+    font-size: 11px;
+  }
+  .tile h3 {
+    font-size: 23px;
+  }
+  .routine-row {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .routine-row svg {
+    display: none;
+  }
+  .water-glasses {
+    gap: 1px;
+  }
+  .water-glasses svg {
+    width: 25px;
+  }
+  .channel-demo {
+    grid-template-columns: 1fr;
+  }
+  .vital-profile-section {
+    padding-bottom: 20px;
+  }
+  .vital-hero .vital-label {
+    font-size: 11px;
+  }
+  .channel-screen {
+    min-height: 260px;
+  }
+  .step-glyph {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  .vital-phone {
+    transition: none;
+  }
+}
+.question-focus {
+  margin-block: 20px;
+}
+.question-focus > small {
+  display: block;
+  margin-bottom: 12px;
+}
+.form-card:has([data-next-question]) .form-actions button[type="submit"] {
+  display: none;
+}
+.form-card [data-next-question] {
+  margin: 12px;
+}
+.mascot-guide{display:flex;align-items:center;gap:1rem;color:#123D32;margin-bottom:1rem}.mascot-guide+.step-glyph{display:none}.vital-copy>.vital-label{vertical-align:middle}

@@ -89,6 +89,7 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 900 });
+  test.setTimeout(90000);
   await page.goto("/comecar");
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("alert")).toContainText("18 anos");
@@ -97,9 +98,14 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
   await expect(page.getByRole("alert")).toContainText("aceite");
   await page.getByLabel("Li os avisos", { exact: false }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Próxima pergunta" }).click();
+  await page.getByRole("button", { name: "Pergunta anterior" }).click();
+  await page.getByRole("button", { name: "Ver etapa completa" }).click();
   await page.getByLabel("Como podemos chamar").fill("Alex fictício E2E");
   await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByRole("radio", { name: "organizar refeições", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("radio", { name: "organizar refeições", exact: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("alert")).toContainText("principal");
   await page
@@ -109,7 +115,9 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
   await page.getByRole("button", { name: "Adicionar horário" }).click();
   await page.getByLabel("Refeição 1", { exact: true }).fill("12:30");
   await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seus hábitos");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Seus hábitos",
+  );
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByLabel("cozinha", { exact: true }).check();
   await expect(page.getByLabel("Tempo disponível")).toBeVisible();
@@ -165,12 +173,15 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
     },
     { times: 1 },
   );
-  await page.getByRole("button", { name: "Confirmar e criar perfil" }).click();
-  await expect(page.getByRole("alert")).toContainText("Falha de conexão");
+  await Promise.all([
+    page.waitForResponse(r => r.url().endsWith("/api/onboarding") && r.status() === 503),
+    page.getByRole("button", { name: "Confirmar e criar perfil" }).click(),
+  ]);
+  await expect(page.locator("#form-error[role=alert]")).toContainText("Falha de conexão");
   await page.getByRole("button", { name: "Confirmar e criar perfil" }).click();
   await expect(page).toHaveURL(/\/pronto/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "demonstração está pronto",
+    "Sua Nuvvi está pronta!",
   );
   await page.reload();
   await expect(page.getByText("Alex revisado, suas")).toBeVisible();
@@ -180,7 +191,9 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
   await page.getByRole("button", { name: "Voltar à revisão" }).click();
   await page.getByRole("button", { name: "Salvar alterações" }).click();
   await expect(page).toHaveURL(/\/pronto/);
-  await page.getByRole("button", { name: "Preparar simulação" }).click();
+  await page
+    .getByRole("button", { name: "Começar pelo WhatsApp · simulação" })
+    .click();
   await page
     .getByRole("button", { name: "Confirmar vínculo simulado" })
     .click();
@@ -227,3 +240,30 @@ test("reduced motion and keyboard navigation", async ({ page }) => {
       .evaluate((e) => getComputedStyle(e).animationName),
   ).toBe("none");
 });
+
+test("cenários da conversa e controles de recursos", async ({ page }) => {
+  await page.goto("/");
+  const topics = page.getByRole("group", { name: "Situação da conversa" });
+  for (const topic of [
+    "Refeições",
+    "Rotina",
+    "Hábitos",
+    "Preferências",
+    "Hidratação",
+  ]) {
+    const button = topics.getByRole("button", { name: topic });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".channel-log .phone-received")).toBeVisible();
+  }
+  await page.getByRole("button", { name: /Copos no exemplo: 1/ }).click();
+  await expect(
+    page.getByRole("button", { name: /Copos no exemplo: 2/ }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Alex · tom direto/ }).click();
+  await expect(
+    page.getByRole("button", { name: /Bia · tom explicativo/ }),
+  ).toBeVisible();
+});
+
+
