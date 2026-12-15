@@ -8,7 +8,7 @@ for (const width of [375, 768, 1440])
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Inteligência que nutre a vida.",
+      "Sua rotina. Seu ritmo. Sua Nuvvi.",
     );
     expect(
       await page.evaluate(
@@ -50,6 +50,9 @@ test("interactive preview preserves the selected focus and changes conversation 
 }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/");
+  await page
+    .getByRole("button", { name: "Explorar um perfil de exemplo" })
+    .click();
   const preview = page.locator(".experience-frame");
   await preview
     .getByRole("button", { name: "hidratação", exact: true })
@@ -174,10 +177,14 @@ test("onboarding, edit, persisted profile, simulation, export and delete", async
     { times: 1 },
   );
   await Promise.all([
-    page.waitForResponse(r => r.url().endsWith("/api/onboarding") && r.status() === 503),
+    page.waitForResponse(
+      (r) => r.url().endsWith("/api/onboarding") && r.status() === 503,
+    ),
     page.getByRole("button", { name: "Confirmar e criar perfil" }).click(),
   ]);
-  await expect(page.locator("#form-error[role=alert]")).toContainText("Falha de conexão");
+  await expect(page.locator("#form-error[role=alert]")).toContainText(
+    "Falha de conexão",
+  );
   await page.getByRole("button", { name: "Confirmar e criar perfil" }).click();
   await expect(page).toHaveURL(/\/pronto/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -234,6 +241,9 @@ test("reduced motion and keyboard navigation", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Pular para o conteúdo" }),
   ).toBeFocused();
+  await page
+    .getByRole("button", { name: "Explorar um perfil de exemplo" })
+    .click();
   expect(
     await page
       .locator(".experience-frame")
@@ -243,6 +253,9 @@ test("reduced motion and keyboard navigation", async ({ page }) => {
 
 test("cenários da conversa e controles de recursos", async ({ page }) => {
   await page.goto("/");
+  await page
+    .getByRole("button", { name: "Explorar um perfil de exemplo" })
+    .click();
   const topics = page.getByRole("group", { name: "Situação da conversa" });
   for (const topic of [
     "Refeições",
@@ -266,4 +279,27 @@ test("cenários da conversa e controles de recursos", async ({ page }) => {
   ).toBeVisible();
 });
 
-
+test("The Icon: cenários, âncoras, FAQ e entrada no cadastro", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const choices = page.getByRole("group", { name: "Exemplos de conversa" });
+  for (const [topic, answer] of [
+    ["Hidratação", "pequenas pausas"],
+    ["Organização", "hábitos mais flexíveis"],
+    ["Alimentação", "opções práticas"],
+  ]) {
+    await choices.getByRole("button", { name: topic }).click();
+    await expect(page.locator(".icon-dialog")).toContainText(answer);
+  }
+  for (const anchor of ["recursos", "como-funciona", "duvidas"]) {
+    await page.locator('header a[href="/#' + anchor + '"]').click();
+    await expect(page.locator("#" + anchor)).toBeInViewport();
+  }
+  await page.getByText("Já posso conversar pelo WhatsApp?").click();
+  await expect(page.getByText(/A integração está nos planos/)).toBeVisible();
+  await page.getByRole("link", { name: "Experimentar demonstração" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Antes de começar",
+  );
+});

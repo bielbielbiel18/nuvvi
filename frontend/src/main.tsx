@@ -49,7 +49,7 @@ function App() {
       <main id="main">
         <Suspense
           fallback={
-            <p className="shell loading" role="status">
+            <p className="shell loading route-loader" role="status">
               Preparando sua experiência…
             </p>
           }

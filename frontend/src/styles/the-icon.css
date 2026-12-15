@@ -1,0 +1,25 @@
+:root {
+  --nuvvi-forest: #123D32;
+  --nuvvi-emerald: #19B87A;
+  --nuvvi-lime: #C5F36B;
+  --nuvvi-natural: #F7FAF5;
+  --nuvvi-graphite: #142420;
+  --nuvvi-apricot: #FF9B54;
+  --nuvvi-background: #F7FAF5;
+  --nuvvi-surface: #FFFFFF;
+  --nuvvi-text: #142420;
+  --nuvvi-primary: #123D32;
+  --nuvvi-onPrimary: #FFFFFF;
+  --nuvvi-accent: #19B87A;
+  --nuvvi-onAccent: #142420;
+  --nuvvi-highlight: #C5F36B;
+  --nuvvi-border: #D9E4D9;
+  --nuvvi-error: #A52A32;
+  --nuvvi-muted: #52695B;
+  --nuvvi-font-heading: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --nuvvi-font-body: Inter, system-ui, sans-serif;
+  --nuvvi-radius-sm: 8px;
+  --nuvvi-radius-md: 16px;
+  --nuvvi-radius-lg: 24px;
+  --nuvvi-shadow: 0 12px 36px rgba(18,61,50,.10);
+}

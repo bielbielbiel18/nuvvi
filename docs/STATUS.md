@@ -30,3 +30,11 @@ A implementação autorizada inclui a landing, a conversa demonstrativa, o quest
 Skill generate-avatar instalada em .agents/skills, motor MIT open-bot-avatar 0.5.2 integrado. Geometria aprovada pelo validador oficial strict. Consulte MASCOT.md e RESUME.md para reprodução e evidências.
 
 Validação final do mascote: 9 testes Vitest, 7 fluxos Playwright, ESLint, TypeScript e build aprovados. A suíte de navegador usou limite de 120 s por teste.
+
+## 14/12/2026 · The Icon V3
+
+Landing compacta, formulário e conclusão implementados localmente. Validação strict da geometria, 9 testes Vitest, 8 Playwright, axe, build e lint aprovados. Consulte [relatório e evidências](WEBSITE_REDESIGN_V3.md).
+
+## 14/12/2026 · Marca e questionário
+
+Marca alinhada, chamada removida e formulário revisto localmente. Vitest (9) e Playwright (8) passaram. Veja [capturas e detalhes](WEBSITE_REDESIGN_V3.md).

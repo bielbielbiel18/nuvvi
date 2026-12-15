@@ -1,21 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "./Icon";
 export function Logo({ light = false }: { light?: boolean }) {
+  const src = light
+    ? "/the-icon/horizontal-dark.svg"
+    : "/the-icon/horizontal-primary.svg";
   return (
-    <img
-      className="logo"
-      src={"/brand/logo" + (light ? "-light" : "") + ".png"}
-      alt="Nuvvi — início"
-      width="150"
-      height="50"
-    />
+    <span className="logo icon-lockup" role="img" aria-label="Nuvvi">
+      <img src={src} alt="" className="lock-word" />
+      <img src={src} alt="" className="lock-symbol" />
+    </span>
   );
 }
 export function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname]);
+  const menu = useRef<HTMLButtonElement>(null);
+  useEffect(() => setOpen(false), [location.key]);
   return (
     <header className="header">
       <div className="shell nav">
@@ -24,11 +25,15 @@ export function Header() {
         </Link>
         <button
           className="menu-toggle"
+          ref={menu}
           aria-expanded={open}
           aria-controls="navigation"
           onClick={() => setOpen(!open)}
           onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape") {
+              setOpen(false);
+              menu.current?.focus();
+            }
           }}
         >
           {open ? "Fechar" : "Menu"}
@@ -39,7 +44,10 @@ export function Header() {
           className={open ? "open" : ""}
           aria-label="Principal"
           onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape") {
+              setOpen(false);
+              menu.current?.focus();
+            }
           }}
         >
           <a href="/#como-funciona" onClick={() => setOpen(false)}>
@@ -48,12 +56,14 @@ export function Header() {
           <a href="/#recursos" onClick={() => setOpen(false)}>
             Recursos
           </a>
-          <Link to="/privacidade">Privacidade</Link>
+          <a href="/#duvidas" onClick={() => setOpen(false)}>
+            Dúvidas
+          </a>
           <Link className="nav-account" to="/pronto">
             Meu perfil
           </Link>
           <Link className="button small" to="/comecar">
-            Criar meu perfil <Icon name="arrow" />
+            Começar <Icon name="arrow" />
           </Link>
         </nav>
       </div>
@@ -62,46 +72,16 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer className="footer">
+    <footer className="icon-footer">
       <div className="shell">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <Link to="/">
-              <Logo light />
-            </Link>
-            <p>Inteligência que nutre a vida.</p>
-            <span>Nutrição. Vida. Vitalidade.</span>
-          </div>
-          <nav aria-label="Explore a Nuvvi">
-            <strong>Conheça a Nuvvi</strong>
-            <a href="/#como-funciona">Como funciona</a>
-            <a href="/#recursos">Recursos</a>
-            <a href="/#personalizacao">Personalização</a>
-          </nav>
-          <nav aria-label="Sua experiência">
-            <strong>Seu primeiro passo</strong>
-            <Link to="/comecar">Criar meu perfil</Link>
-            <Link to="/pronto">Acessar meu perfil</Link>
-            <a href="/#demonstracao">Ver demonstração</a>
-          </nav>
-          <nav aria-label="Rodapé">
-            <strong>Transparência</strong>
-            <Link to="/privacidade">Privacidade</Link>
-            <Link to="/termos">Termos</Link>
-            <Link to="/contato">Contato</Link>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Nuvvi · Demonstração</span>
-          <span>
-            <span className="live-dot" />
-            Feita para respeitar o seu ritmo.
-          </span>
-        </div>
-        <p className="footer-disclaimer">
-          A Nuvvi não substitui profissionais de saúde. Demonstração com dados
-          fictícios, sem diagnóstico, prescrição ou integrações externas ativas.
-        </p>
+        <Link to="/">
+          <Logo light />
+        </Link>
+        <span>Inteligência que nutre a vida.</span>
+        <nav aria-label="Rodapé">
+          <Link to="/termos">Termos de uso</Link>
+          <Link to="/privacidade">Privacidade</Link>
+        </nav>
       </div>
     </footer>
   );

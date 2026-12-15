@@ -1,3 +1,4 @@
+import { Logo } from "./Layout";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
@@ -46,7 +47,7 @@ export function ExperiencePreview({
       </div>
       <div className="experience-frame">
         <aside className="preview-sidebar">
-          <img src="/brand/logo.png" alt="Nuvvi" width="112" height="38" />
+          <Logo />
           <div className="preview-person">
             <span className="avatar">A</span>
             <div>
@@ -100,7 +101,7 @@ export function ExperiencePreview({
               <h2>Seu ritmo, Alex.</h2>
             </div>
             <div className="preview-symbol">
-              <img src="/brand/symbol.png" alt="" />
+              <img src="/the-icon/mascote-bicolor.svg" alt="" />
             </div>
           </div>
           <div className="preview-body" aria-live="polite">
@@ -162,7 +163,7 @@ export function ExperiencePreview({
                   </div>
                   <div className="preview-message">
                     <div>
-                      <img src="/brand/symbol.png" alt="" />
+                      <img src="/the-icon/mascote-bicolor.svg" alt="" />
                       <strong>Uma ideia da Nuvvi</strong>
                     </div>
                     <p key={focus}>{p.reply}</p>
@@ -179,7 +180,7 @@ export function ExperiencePreview({
             ) : (
               <div className="preview-conversation">
                 <div className="preview-chat-head">
-                  <img src="/brand/symbol.png" alt="" />
+                  <img src="/the-icon/mascote-bicolor.svg" alt="" />
                   <div>
                     <strong>Nuvvi</strong>
                     <small>Exemplo por regras · sem IA ativa</small>

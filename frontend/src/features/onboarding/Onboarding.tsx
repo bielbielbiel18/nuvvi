@@ -1,4 +1,3 @@
-import { NuvviAvatar } from "../../components/nuvvi-avatar/NuvviAvatar";
 import {
   ShieldCheck,
   UserRound,
@@ -66,19 +65,36 @@ function Questions({
   }, [index]);
   return (
     <>
-      <button type="button" className="text-link" onClick={toggle}>
-        {expanded ? "Mostrar uma pergunta por vez" : "Ver etapa completa"}
-      </button>
-      {notes}
+      <div className="question-toolbar">
+        <small>
+          {expanded
+            ? "Etapa completa"
+            : `Pergunta ${at + 1} de ${fields.length}`}
+        </small>
+        <button
+          type="button"
+          className="text-link stage-toggle"
+          onClick={toggle}
+        >
+          {expanded ? "Mostrar uma pergunta por vez" : "Ver etapa completa"}
+        </button>
+      </div>
       {expanded ? (
-        fields
+        <>
+          {fields}
+          {notes}
+        </>
       ) : (
         <>
-          <div ref={focus} tabIndex={-1} className="question-focus">
-            <small>
-              Pergunta {at + 1} de {fields.length}
-            </small>
+          <div
+            ref={focus}
+            tabIndex={-1}
+            className="question-focus"
+            role="group"
+            aria-label={`Pergunta ${at + 1} de ${fields.length}`}
+          >
             {fields[at]}
+            {at === fields.length - 1 && notes}
           </div>
           {at > 0 && (
             <button
@@ -134,7 +150,8 @@ export default function Onboarding() {
         .catch((e) => setError(e.message));
   }, [editing]);
   useEffect(() => {
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [step]);
   useEffect(() => {
     setError("");
@@ -235,19 +252,18 @@ export default function Onboarding() {
   return (
     <div className="onboarding-shell shell">
       <aside className="onboarding-aside">
-        <Link to="/" className="text-link">
-          ← Voltar ao início
-        </Link>
-        <span className="eyebrow">UM PERFIL. O SEU JEITO.</span>
-        <h2>
-          Vamos conhecer
-          <br />a sua rotina?
-        </h2>
-        <p>
-          Sem respostas certas ou erradas.
-          <br />
-          Só escolhas que fazem sentido para você.
-        </p>
+        <div className="journey-heading">
+          <img
+            src="/the-icon/mascote-volume.png"
+            alt=""
+            width="76"
+            height="76"
+          />
+          <h2>
+            Seu perfil <br />
+            Nuvvi
+          </h2>
+        </div>
         <ol>
           {stepLabels.map((label, i) => (
             <li
@@ -260,23 +276,8 @@ export default function Onboarding() {
             </li>
           ))}
         </ol>
-        <div className="aside-note">
-          Seu rascunho fica só nesta página. Ao recarregar ou sair, as respostas
-          não salvas serão perdidas.
-        </div>
       </aside>
       <div className="form-column">
-        <div className="demo-banner">
-          <span aria-hidden="true">◉</span> Modo demonstração · Use apenas dados
-          fictícios
-        </div>
-        <div className="progress-label">
-          <span>
-            Etapa {step + 1} de 9 · {stepLabels[step]}
-          </span>
-          <span>{Math.round((step / 8) * 100)}%</span>
-        </div>
-        <progress value={step} max={8} aria-label="Progresso do questionário" />
         <form
           key={step}
           className="form-card vital-step"
@@ -289,79 +290,75 @@ export default function Onboarding() {
             else if (!busy && ready) void next();
           }}
         >
-            <div className={busy ? "mascot-guide mascot-saving" : "mascot-guide"}>
-              <NuvviAvatar
-                material="fluffy"
-                state={busy ? "working" : error ? "blocked" : !ready ? "thinking" : "waiting"}
-                lookAt={{ x: 0, y: 0.7 }}
-              />
-              <strong>
-                {
-                  [
-                    "Oi! Eu sou a Nuvvi. Vamos nos conhecer?",
-                    "Como posso chamar você?",
-                    "Quero entender o que você deseja conquistar.",
-                    "Vamos conhecer sua rotina?",
-                    "Me conte sobre a água no seu dia.",
-                    "Me conte sobre seus hábitos alimentares.",
-                    "Como é seu dia em movimento?",
-                    "Como você prefere que eu converse com você?",
-                    "Vamos conferir suas escolhas?",
-                  ][step]
-                }
-              </strong>
-            </div>
-          <div className="step-glyph" aria-hidden="true">
-            <StepIcon />
+          <div className="journey-meta">
+            <span>
+              <StepIcon size={18} aria-hidden="true" />
+              Etapa {step + 1} de {stepLabels.length} · {stepLabels[step]}
+            </span>
+            <span className="demo-label">Demonstração</span>
           </div>
+          <progress
+            value={step + 1}
+            max={stepLabels.length}
+            aria-label="Etapa do questionário"
+          />
           <h1 tabIndex={-1} ref={heading}>
             {stepTitles[step]}
           </h1>
           <p className="form-intro">
             {
               [
-                "Você está no controle desde o primeiro passo.",
-                "Só o essencial para personalizar a experiência.",
+                "Use apenas dados fictícios. Não inclua informações reais de saúde, peso ou altura.",
+                "Escolha um apelido fictício e confira seu fuso horário.",
                 "O que você gostaria de tornar mais simples?",
                 "Esses horários ajudam a organizar suas preferências.",
-                "Vamos entender o que pode facilitar o dia a dia.",
-                "Comida também tem a ver com praticidade e gosto pessoal.",
-                "Aqui, o movimento é apenas parte da organização da rotina.",
+                "Como é sua rotina de hidratação?",
+                "O que combina com seu gosto e seu dia a dia?",
+                "Conte como o movimento faz parte da sua rotina.",
                 "Como você prefere que a Nuvvi converse com você?",
-                "Revise com calma. Você pode voltar e mudar qualquer escolha.",
+                "Revise suas escolhas. Você pode editar cada etapa antes de salvar.",
               ][step]
             }
           </p>
           {step === 0 && (
             <>
-              <div className="notice">
-                <h3>Uma experiência para explorar.</h3>
+              <div className="privacy-details">
                 <p>
-                  Salvamos seu perfil fictício neste servidor somente depois da
-                  sua confirmação final. Você pode revisar, exportar e excluir
-                  os dados pela mesma sessão.
+                  <MessageCircle aria-hidden="true" />
+                  <span>
+                    <strong>Conversa simulada.</strong> Usamos regras, sem IA ou
+                    WhatsApp. A Nuvvi não faz diagnósticos nem prescrições
+                    nutricionais.
+                  </span>
                 </p>
                 <p>
-                  A conversa é simulada por regras. Não há IA ou WhatsApp
-                  conectado, diagnóstico ou prescrição nutricional. Não informe
-                  dados reais, condições de saúde, peso ou altura.
+                  <ShieldCheck aria-hidden="true" />
+                  <span>
+                    <strong>Você decide quando salvar.</strong> O perfil só é
+                    salvo neste servidor após a confirmação final. O banco local
+                    não é criptografado.
+                  </span>
                 </p>
                 <p>
-                  A sessão dura até 24 horas. Sem ela, não há recuperação do
-                  perfil nesta versão. O banco local não é criptografado.
-                </p>
-                <p>
-                  Leia as{" "}
-                  <Link to="/privacidade" target="_blank">
-                    minutas de privacidade
-                  </Link>{" "}
-                  e{" "}
-                  <Link to="/termos" target="_blank">
-                    termos de uso
-                  </Link>
-                  , ainda sujeitos à revisão jurídica.
+                  <Clock aria-hidden="true" />
+                  <span>
+                    <strong>Sessão de até 24 horas.</strong> Você pode revisar,
+                    exportar e excluir o perfil nesta sessão. Sem ela, não há
+                    recuperação.
+                  </span>
                 </p>
               </div>
+              <p className="privacy-links">
+                Leia as minutas de{" "}
+                <Link to="/privacidade" target="_blank">
+                  privacidade
+                </Link>{" "}
+                e{" "}
+                <Link to="/termos" target="_blank">
+                  termos de uso
+                </Link>
+                , ainda sujeitas à revisão jurídica.
+              </p>
               <Check
                 label="Tenho 18 anos ou mais."
                 error={!p.adult ? error : undefined}
@@ -374,9 +371,6 @@ export default function Onboarding() {
                 checked={p.privacy_consent}
                 onChange={(v) => set("privacy_consent", v)}
               />
-              <Link className="text-link decline" to="/">
-                Não aceitar e voltar ao início
-              </Link>
             </>
           )}
           {step === 1 && (
@@ -773,7 +767,6 @@ export default function Onboarding() {
           {!ready && !error && <p role="status">Carregando seu perfil…</p>}
           {busy && (
             <div className="vital-processing" role="status">
-
               <div>
                 <strong>Preparando sua Nuvvi...</strong>
                 <p>Salvando o perfil e suas preferências.</p>
@@ -781,6 +774,11 @@ export default function Onboarding() {
             </div>
           )}
           <div className="form-actions">
+            {step === 0 && (
+              <Link className="text-link decline" to="/">
+                Não aceitar e voltar ao início
+              </Link>
+            )}
             {step > 0 && (
               <button
                 className="button secondary"
@@ -807,12 +805,15 @@ export default function Onboarding() {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p className="form-footnote">
-            {step > 2 && step < 7
-              ? "Campos opcionais podem ficar em branco. "
-              : ""}
-            Nenhum dado é salvo antes da confirmação final.
-          </p>
+          {step > 0 && (
+            <p className="form-footnote">
+              {step > 2 && step < 7
+                ? "Campos opcionais podem ficar em branco. "
+                : ""}
+              Use dados fictícios. Ao sair ou recarregar, você perde as
+              alterações não salvas.
+            </p>
+          )}
         </form>
       </div>
     </div>

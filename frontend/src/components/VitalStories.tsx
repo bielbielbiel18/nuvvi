@@ -74,7 +74,7 @@ export function ChannelDemo() {
       </div>
       <div className="channel-screen">
         <div className="channel-head">
-          <img src="/brand/symbol.png" alt="" />
+          <img src="/the-icon/mascote-bicolor.svg" alt="" />
           <div>
             <strong>Nuvvi</strong>
             <small>Simulação · sem envio externo</small>

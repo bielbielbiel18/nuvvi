@@ -67,7 +67,7 @@ export function NuvviAvatar({
       generation++;
       instance.current?.destroy();
       instance.current = null;
-      el.style.backgroundImage = "url(/mascot/bicolor.svg)";
+      el.style.backgroundImage = "url(/the-icon/mascote-bicolor.svg)";
     }
     async function show() {
       clear();
@@ -120,7 +120,7 @@ export function NuvviAvatar({
         maxWidth: "100%",
         flexShrink: 0,
         verticalAlign: "middle",
-        background: "url(/mascot/bicolor.svg) center/contain no-repeat",
+        background: "url(/the-icon/mascote-bicolor.svg) center/contain no-repeat",
       }}
       ref={host}
     />

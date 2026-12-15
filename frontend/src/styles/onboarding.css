@@ -1,0 +1,358 @@
+.onboarding-shell.shell {
+  grid-template-columns: 288px minmax(0, 700px);
+  gap: 24px;
+  padding-block: 30px 64px;
+  align-items: start;
+}
+.onboarding-shell .onboarding-aside {
+  background:
+    radial-gradient(ellipse at top right, #216651, transparent 57%),
+    var(--forest);
+  border-radius: 30px;
+  padding: 28px;
+  color: white;
+}
+.journey-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.journey-heading img {
+  object-fit: contain;
+  order: 1;
+  margin-left: auto;
+}
+.journey-heading h2 {
+  margin: 0;
+  color: white;
+  font-size: 27px;
+  line-height: 1.15;
+}
+.journey-heading h2::first-line {
+  color: var(--lime);
+}
+.onboarding-aside ol {
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #ffffff30;
+}
+.onboarding-aside ol li {
+  position: relative;
+  color: #d9ece1;
+  padding: 9px 0;
+  margin: 0;
+  font-size: 14px;
+  gap: 14px;
+}
+.onboarding-aside ol li span {
+  border-color: #ffffff55;
+  font-size: 12px;
+}
+.onboarding-aside ol li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 1px;
+  background: #ffffff45;
+  left: 14px;
+  bottom: -9px;
+}
+.onboarding-aside ol li.current {
+  color: var(--lime);
+  background: none;
+}
+.onboarding-aside ol li.current span {
+  background: var(--lime);
+  color: var(--forest);
+  border: none;
+}
+.onboarding-aside ol li.done span {
+  background: none;
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.form-column .form-card.vital-step {
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid #dfe9df;
+  border-radius: 30px;
+  box-shadow: 0 12px 46px #123d3209;
+}
+.journey-meta,
+.journey-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 600;
+}
+.journey-meta {
+  justify-content: space-between;
+}
+.journey-meta .demo-label {
+  background: #edfad6;
+  border-radius: 100px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.form-column progress {
+  height: 5px;
+  margin: 15px 0 24px;
+}
+.form-column progress::-webkit-progress-value {
+  background: var(--emerald);
+}
+.form-column progress::-moz-progress-bar {
+  background: var(--emerald);
+}
+.form-column .vital-step h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+.vital-step .form-intro {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 19px;
+}
+.privacy-details {
+  display: grid;
+  gap: 14px;
+}
+.privacy-details p {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.52;
+  margin: 0;
+}
+.privacy-details strong {
+  color: var(--forest);
+}
+.privacy-details svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: #edf6f0;
+  padding: 6px;
+  border-radius: 10px;
+  color: var(--forest);
+}
+.privacy-links {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 16px 0;
+}
+.privacy-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--forest);
+  font-weight: 600;
+}
+.vital-step :is(.check, .choice) {
+  padding: 13px 16px;
+  border-radius: 15px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid #cfddd5;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  min-height: 50px;
+}
+.vital-step .check {
+  margin-top: 10px;
+}
+.vital-step .check + .field {
+  margin-top: 22px;
+}
+.vital-step .check input {
+  margin-top: 1px;
+}
+.vital-step :is(.check, .choice):hover {
+  border-color: #638975;
+}
+.vital-step :is(.check, .choice):has(input:checked) {
+  background: #f1fcdf;
+  border-color: #54804b;
+}
+.vital-step .check:has([aria-invalid="true"]) {
+  border-color: var(--error);
+}
+.vital-step .form-actions {
+  align-items: center;
+  margin-top: 22px;
+  padding: 18px 0 0;
+}
+.vital-step .decline {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.vital-step
+  .field
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-radius: 14px;
+  min-height: 52px;
+  font-size: 16px;
+  background: var(--natural);
+}
+.vital-step .field > label,
+.vital-step legend {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--forest);
+}
+.vital-step .field small,
+.vital-step .hint,
+.vital-step .form-footnote {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.question-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin: 0 0 16px;
+  padding-top: 8px;
+}
+.question-toolbar small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.vital-step button.text-link {
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0;
+}
+.vital-step button.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+.vital-step .question-focus {
+  margin: 0;
+}
+.vital-step .review-title .link-button {
+  font-size: 14px;
+  font-weight: 600;
+}
+.vital-step .review-title h3 {
+  font-size: 18px;
+}
+.vital-step .agent-summary {
+  background: #eff9e7;
+  border-radius: 18px;
+  padding: 20px;
+}
+.vital-step button[data-next-question] {
+  float: right;
+  margin: 0;
+}
+.vital-step:has([data-next-question]) .form-actions {
+  border: 0;
+  padding: 0;
+}
+.vital-step .form-footnote {
+  clear: both;
+  text-align: left;
+}
+.vital-step .review section {
+  padding: 18px 0;
+}
+.vital-step .review :is(dt, dd) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vital-step .review dd {
+  overflow-wrap: anywhere;
+}
+@media (max-height: 740px) {
+  .onboarding-shell .onboarding-aside {
+    position: static;
+  }
+}
+@media (max-width: 960px) {
+  .onboarding-shell.shell {
+    display: block;
+    max-width: 700px;
+    padding-block: 14px 48px;
+  }
+  .onboarding-shell .onboarding-aside {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .onboarding-shell.shell {
+    width: calc(100% - 24px);
+  }
+  .form-column .form-card.vital-step {
+    padding: 22px 17px;
+    border-radius: 22px;
+  }
+  .journey-meta span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .journey-meta .demo-label {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .form-column progress {
+    margin: 12px 0 20px;
+  }
+  .vital-step .form-intro {
+    font-size: 15px;
+  }
+  .privacy-details p {
+    gap: 9px;
+  }
+  .privacy-details svg {
+    width: 22px;
+    height: 22px;
+    padding: 1px;
+    background: none;
+  }
+  .vital-step :is(.check, .choice) {
+    padding: 12px;
+  }
+  .vital-step .form-actions:has(.decline) {
+    flex-direction: column-reverse;
+  }
+  .vital-step .form-actions:has(.decline) .button {
+    width: 100%;
+  }
+  .vital-step .form-actions .button {
+    font-size: 14px;
+    min-height: 48px;
+  }
+  .vital-step button[data-next-question] {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+  .vital-step:has([data-next-question]) .form-actions {
+    margin-top: 10px;
+  }
+  .vital-step:has([data-next-question]) .form-actions .secondary {
+    width: 100%;
+  }
+  .vital-step .form-footnote {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .journey-meta span svg {
+    display: none;
+  }
+}
