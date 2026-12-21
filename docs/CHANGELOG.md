@@ -9,3 +9,7 @@ V3 com identidade The Icon, conversa no hero, painel opcional, três pilares, tr
 ## 14/12/2026 · Marca e questionário
 
 Logo horizontal alinhado sem editar os SVGs. Retirada a chamada “Assistente de hábitos”. Novo painel de etapas, avisos agrupados por assunto, controles de seleção destacados e revisão com textos maiores.
+
+## 21/12/2026 · Diário e continuidade
+
+Adicionados diário, personalização baseada em objetivos e rotina, transferência de sessão, avisos v2 e verificação do servidor. Veja [DIARIO.md](DIARIO.md).

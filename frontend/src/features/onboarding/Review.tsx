@@ -1,4 +1,4 @@
-import type { Answers } from "./model";
+import { hydrationQuestion, planningQuestion, type Answers } from "./model";
 const show = (v: unknown): string =>
   Array.isArray(v)
     ? v.join(", ") || "Não informado"
@@ -48,6 +48,8 @@ export function Review({
         "Costuma esquecer": p.forgotten_meals,
         "Água usual (ml)": p.water_ml,
         Dificuldades: p.difficulties,
+        ...(hydrationQuestion(p) ? { "Lembrar da água": p.water_anchor } : {}),
+        ...(planningQuestion(p) ? { Planejamento: p.planning } : {}),
       },
     ],
     [

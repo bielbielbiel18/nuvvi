@@ -38,3 +38,9 @@ Landing compacta, formulário e conclusão implementados localmente. Validação
 ## 14/12/2026 · Marca e questionário
 
 Marca alinhada, chamada removida e formulário revisto localmente. Vitest (9) e Playwright (8) passaram. Veja [capturas e detalhes](WEBSITE_REDESIGN_V3.md).
+
+## 21/12/2026 · Diário e continuidade
+
+Implementados questionário adaptativo, diário de sete dias, plano por regras, transferência temporária e formatos offline de integração. [Detalhes](DIARIO.md).
+
+Validação local em banco isolado com 31 testes de backend, 10 unitários de frontend e 10 fluxos de navegador aprovados. A implantação permanente segue pendente.

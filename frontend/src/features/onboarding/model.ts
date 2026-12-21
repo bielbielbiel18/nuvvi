@@ -11,7 +11,7 @@ export const initial = {
   privacy_consent: false,
   adult: false,
   synthetic: false,
-  text_version: "2026-11-v1",
+  text_version: "2026-12-v2",
   display_name: "",
   timezone: "America/Sao_Paulo",
   primary_goal: "",
@@ -28,6 +28,8 @@ export const initial = {
   forgotten_meals: [] as string[],
   water_ml: null as number | null,
   difficulties: [] as string[],
+  water_anchor: "sem preferência",
+  planning: "sem preferência",
   favorites: "",
   avoided: "",
   equipment: [] as string[],
@@ -97,9 +99,26 @@ export function validateStep(step: number, p: Answers): string {
     return "Confirme que você usou apenas dados fictícios.";
   return "";
 }
+export function hydrationQuestion(p: Answers) {
+  return (
+    [p.primary_goal, ...p.secondary_goals].includes("beber água") ||
+    p.difficulties.includes("lembrar da água")
+  );
+}
+export function planningQuestion(p: Answers) {
+  return (
+    p.irregular ||
+    p.difficulties.includes("tempo") ||
+    [p.primary_goal, ...p.secondary_goals].includes("planejar a rotina")
+  );
+}
 export function clean(p: Answers): Answers {
   return {
     ...p,
+    other_goal: p.primary_goal === "outro" ? p.other_goal : "",
+    water_anchor: hydrationQuestion(p) ? p.water_anchor : initial.water_anchor,
+    planning: planningQuestion(p) ? p.planning : initial.planning,
+    prep_time: p.equipment.length ? p.prep_time : initial.prep_time,
     secondary_goals: p.secondary_goals.filter((v) => v !== p.primary_goal),
     ...(p.exercise ? {} : { activity: "", activity_days: [] }),
     ...(p.reminders

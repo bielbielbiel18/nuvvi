@@ -1,4 +1,8 @@
-# Retomada atual · Nuvvi V3 · 14/12/2026
+# Retomada atual · Diário Nuvvi · 21/12/2026
+
+Priorize a versão atual de master com a migração 002. Leia docs/DIARIO.md. O portal privado do Cloud depende da sessão e precisa rodar a mesma revisão do GitHub. Mantenha dados fictícios e o banco existente ao atualizar. A instalação em ambiente novo segue abaixo.
+
+## Base V3 · 14/12/2026
 
 No Codex Cloud, abra o repositório pessoal `bielbielbiel18/nuvvi`, branch `master`. Se estiver no ambiente padrão sem checkout, clone https://github.com/bielbielbiel18/nuvvi.git e entre na pasta nuvvi. Confira a revisão com `git log -1 --oneline`. Leia AGENTS.md, docs/STATUS.md e docs/CLOUD.md. Execute `python3 scripts/setup.py` na raiz. Confira a porta 3000, obtenha a origem HTTPS privada do ambiente e inicie `.venv/bin/python scripts/cloud.py --origin <origem>`. Verifique /api/health, / e /comecar antes de compartilhar a prévia. Use apenas perfis fictícios. Não publique o banco nem credenciais.
 
@@ -19,3 +23,7 @@ O kit recebido resolve a pendência de referência visual do mascote. Leia WEBSI
 ## 14/12/2026 · Marca e questionário
 
 Use /comecar para conferir o fluxo atualizado. As capturas form-1440.png e form-390.png em docs/screenshots/redesign-v3 substituem as anteriores como referência de entrada. Próxima verificação em aparelho físico com teclado virtual. Sem publicação.
+
+## 21/12/2026 · Diário e continuidade
+
+Confira git status e a revisão antes de sincronizar. Leia docs/DIARIO.md. Preserve o DATABASE_URL da instância. A prévia precisa do build atual e da migração 002. Teste com python3 scripts/check_preview.py --port 3000 dentro do Cloud. Confira o portal autenticado à parte.

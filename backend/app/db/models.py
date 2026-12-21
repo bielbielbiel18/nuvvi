@@ -9,3 +9,17 @@ consents = Table('consents', metadata, Column('id', String(36), primary_key=True
 tokens = Table('activation_tokens', metadata, Column('token_hash', String(64), primary_key=True), Column('user_id', String(36), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True), Column('expires_at', Float, nullable=False), Column('consumed_at', Float), Column('revoked', Boolean, default=False, nullable=False))
 links = Table('channel_links', metadata, Column('user_id', String(36), ForeignKey('users.id', ondelete='CASCADE'), primary_key=True), Column('provider', String(30), nullable=False), Column('status', String(20), nullable=False))
 events = Table('events', metadata, Column('id', String(36), primary_key=True), Column('user_id', String(36), ForeignKey('users.id', ondelete='CASCADE'), nullable=False), Column('session_hash', String(64), nullable=False), Column('key', String(80), nullable=False), Column('payload_hash', String(64), nullable=False), UniqueConstraint('session_hash', 'key'))
+
+daily = Table('daily_entries', metadata,
+    Column('user_id', String(36), ForeignKey('users.id', ondelete='CASCADE'), primary_key=True),
+    Column('day', String(10), primary_key=True),
+    Column('water', Integer, nullable=False),
+    Column('meals', Integer, nullable=False),
+    Column('habit', String(180), nullable=False),
+    Column('done', Boolean, nullable=False),
+    Column('revision', Integer, nullable=False))
+
+handoffs = Table('session_handoffs', metadata,
+    Column('session_hash', String(64), ForeignKey('sessions.token_hash', ondelete='CASCADE'), primary_key=True),
+    Column('code_hash', String(64), unique=True, nullable=False),
+    Column('expires_at', Float, nullable=False))

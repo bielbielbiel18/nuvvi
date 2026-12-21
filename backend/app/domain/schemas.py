@@ -13,7 +13,7 @@ class Profile(StrictModel):
     privacy_consent: Literal[True]
     adult: Literal[True]
     synthetic: Literal[True]
-    text_version: Literal['2026-11-v1'] = '2026-11-v1'
+    text_version: Literal['2026-11-v1', '2026-12-v2'] = '2026-12-v2'
     display_name: str = Field(default='', max_length=40)
     timezone: str = 'America/Sao_Paulo'
     primary_goal: Goal
@@ -30,6 +30,8 @@ class Profile(StrictModel):
     forgotten_meals: list[Literal['café da manhã', 'almoço', 'jantar', 'lanches']] = Field(default_factory=list, max_length=4)
     water_ml: int | None = Field(default=None, ge=0, le=10000)
     difficulties: list[Literal['tempo', 'preparo', 'compras', 'lembrar da água']] = Field(default_factory=list, max_length=4)
+    water_anchor: Literal['quando acordar', 'na pausa', 'nas refeições', 'sem preferência'] = 'sem preferência'
+    planning: Literal['na véspera', 'no mesmo dia', 'sem preferência'] = 'sem preferência'
     favorites: str = Field(default='', max_length=160)
     avoided: str = Field(default='', max_length=160)
     equipment: list[Literal['cozinha', 'micro-ondas', 'air fryer']] = Field(default_factory=list, max_length=3)
@@ -77,6 +79,15 @@ class Profile(StrictModel):
     def conditional(self):
         if self.primary_goal == 'outro' and not self.other_goal:
             raise ValueError('Descreva o objetivo sem informações de saúde.')
+        if self.primary_goal != 'outro':
+            self.other_goal = ''
+        self.secondary_goals = list(dict.fromkeys(g for g in self.secondary_goals if g != self.primary_goal))
+        if 'beber água' not in [self.primary_goal, *self.secondary_goals] and 'lembrar da água' not in self.difficulties:
+            self.water_anchor = 'sem preferência'
+        if not (self.irregular or 'tempo' in self.difficulties or 'planejar a rotina' in [self.primary_goal, *self.secondary_goals]):
+            self.planning = 'sem preferência'
+        if not self.equipment:
+            self.prep_time = 'prefiro não responder'
         if not self.exercise:
             self.activity, self.activity_days = '', []
         if self.reminders and (not self.reminder_consent or not self.reminder_days or not self.reminder_types):

@@ -28,6 +28,8 @@ import {
   stepTitles,
   stepLabels,
   validateStep,
+  hydrationQuestion,
+  planningQuestion,
   clean,
   type Answers,
 } from "./model";
@@ -142,9 +144,21 @@ export default function Onboarding() {
     if (editing)
       api("/me/profile")
         .then((d) => {
-          setP(d.profile);
+          const renew = d.profile.text_version !== initial.text_version;
+          setP({
+            ...initial,
+            ...d.profile,
+            ...(renew
+              ? {
+                  privacy_consent: false,
+                  synthetic: false,
+                  text_version: initial.text_version,
+                }
+              : {}),
+          });
           setVersion(d.version);
-          setStep(8);
+          setReviewing(renew);
+          setStep(renew ? 0 : 8);
           setReady(true);
         })
         .catch((e) => setError(e.message));
@@ -366,7 +380,7 @@ export default function Onboarding() {
                 onChange={(v) => set("adult", v)}
               />
               <Check
-                label="Li os avisos e aceito o armazenamento do perfil fictício para testar a Nuvvi, conforme a minuta de privacidade e os termos."
+                label="Li os avisos e aceito o armazenamento do perfil e dos registros diários fictícios para testar a Nuvvi, conforme a minuta de privacidade e os termos."
                 error={p.adult && !p.privacy_consent ? error : undefined}
                 checked={p.privacy_consent}
                 onChange={(v) => set("privacy_consent", v)}
@@ -565,6 +579,23 @@ export default function Onboarding() {
                 "compras",
                 "lembrar da água",
               ])}
+              {hydrationQuestion(p) &&
+                select(
+                  "water_anchor",
+                  "Quando seria mais fácil lembrar da água?",
+                  [
+                    "sem preferência",
+                    "quando acordar",
+                    "na pausa",
+                    "nas refeições",
+                  ],
+                )}
+              {planningQuestion(p) &&
+                select("planning", "Quando prefere organizar o dia?", [
+                  "sem preferência",
+                  "na véspera",
+                  "no mesmo dia",
+                ])}
             </Questions>
           )}
           {step === 5 && (

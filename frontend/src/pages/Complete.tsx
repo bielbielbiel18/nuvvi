@@ -1,12 +1,14 @@
+import { Journal, type Plan } from "../features/journal/Journal";
+import { Transfer } from "../features/journal/Transfer";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { Review } from "../features/onboarding/Review";
-import type { Answers } from "../features/onboarding/model";
+import { initial, type Answers } from "../features/onboarding/model";
 export default function Complete() {
   const [data, setData] = useState<{
       profile: Answers;
-      agent: any;
+      agent: { plan: Plan };
       version: number;
     } | null>(null),
     [error, setError] = useState(""),
@@ -58,6 +60,7 @@ export default function Complete() {
               <Link className="button" to="/comecar">
                 Começar demonstração
               </Link>
+              <Transfer receive />
             </>
           ) : (
             <p role="status">Conferindo seu perfil salvo…</p>
@@ -65,23 +68,22 @@ export default function Complete() {
         </div>
       ) : (
         <>
-          <div className="complete-header">
-            <img
-              className="icon-success"
-              src="/the-icon/mascote-volume.png"
-              width="132"
-              height="132"
-              alt=""
+          {data.profile.text_version === initial.text_version ? (
+            <Journal
+              profile={data.profile}
+              plan={data.agent.plan}
+              version={data.version}
             />
-            <span className="eyebrow">PERFIL DE DEMONSTRAÇÃO SALVO</span>
-            <h1>Sua Nuvvi está pronta!</h1>
-            <p>
-              {data.profile.display_name
-                ? `${data.profile.display_name}, suas`
-                : "Suas"}{" "}
-              escolhas já dão forma à experiência. Você continua no controle.
-            </p>
-          </div>
+          ) : (
+            <section className="form-card">
+              <h1>Atualizamos a demonstração</h1>
+              <p>
+                Para usar o diário e a transferência, revise os novos avisos em
+                Editar meu perfil. Você ainda pode exportar ou excluir seu
+                perfil.
+              </p>
+            </section>
+          )}
           <div className="complete-grid">
             <section className="form-card">
               <span className="eyebrow">DO SEU JEITO</span>
@@ -225,6 +227,7 @@ export default function Complete() {
               {error}
             </p>
           )}
+          {data.profile.text_version === initial.text_version && <Transfer />}
           <section className="data-controls">
             <div>
               <h3>Seu perfil é seu.</h3>

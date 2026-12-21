@@ -9,6 +9,8 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import select, insert, update, delete
 from sqlalchemy.exc import IntegrityError
+from app.api import journal, transfer
+from app.adapters.preview import gemini_context, whatsapp_preview
 from app.db.connection import make_engine
 from app.db.models import users, profiles, agents, sessions, consents, tokens, links, events
 from app.domain.schemas import Profile, DemoMessage, Activation
@@ -74,7 +76,12 @@ def create_app(database_url=None):
     def snapshot(c, uid):
         p = c.execute(select(profiles).where(profiles.c.user_id == uid)).mappings().one()
         a = c.execute(select(agents.c.configuration).where(agents.c.user_id == uid)).scalar_one()
+        if 'plan' not in a:
+            a = configuration(Profile.model_validate(p['answers']), p['version'])
         return {'profile': p['answers'], 'version': p['version'], 'agent': a}
+
+    journal.register(app, engine, snapshot)
+    transfer.register(app, engine)
 
     def record_consents(c, uid, profile):
         for purpose, granted in [('demo_profile', True), ('reminders', profile.reminder_consent)]:
@@ -137,6 +144,7 @@ def create_app(database_url=None):
             uid = authenticate(request, c)['user_id']
             data = snapshot(c, uid)
             data['consents'] = [dict(r) for r in c.execute(select(consents.c.purpose, consents.c.text_version, consents.c.granted, consents.c.recorded_at).where(consents.c.user_id == uid)).mappings()]
+            data['journal'] = journal.entries(c, uid)
             data['channel'] = link_status(request)
             return JSONResponse(data, headers={'Content-Disposition': 'attachment; filename="nuvvi-demo.json"'})
 
@@ -181,8 +189,10 @@ def create_app(database_url=None):
     def chat(body: DemoMessage, request: Request):
         with engine.connect() as c:
             uid = authenticate(request, c, write=True)['user_id']
-            config = snapshot(c, uid)['agent']
-            return {'reply': reply(config, body.topic), 'mode': 'demo', 'stored': False}
+            data = snapshot(c, uid)
+            context = gemini_context(Profile.model_validate(data['profile']), body)
+            preview = whatsapp_preview(reply(data['agent'], context['topic']))
+            return {'reply': preview['text']['body'], 'mode': 'demo', 'stored': False, 'sent': False}
 
     @app.api_route('/api/webhooks/whatsapp', methods=['GET', 'POST'])
     def webhook():

@@ -39,3 +39,7 @@ O SQLite é criado no ambiente, não enviado ao GitHub. Um novo checkout começa
 Chromium precisa estar instalado para os E2E (`npx playwright install chromium` na pasta frontend). O teste interno deve usar a mesma origem configurada no servidor. Depois retorne à origem HTTPS para acesso pela prévia.
 
 Nenhum serviço pago adicional, integração real, agendamento ou publicação pública é habilitado por estes scripts. O acesso e os limites do Codex Cloud são os da sua conta.
+
+## 21/12/2026 · Diário e continuidade
+
+Após iniciar o servidor com a migração 002, execute `python3 scripts/check_preview.py --port 3000` dentro do ambiente. A verificação é interna e não autentica no portal público de entrada. Consulte [DIARIO.md](DIARIO.md).

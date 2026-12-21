@@ -1,6 +1,25 @@
 import { describe, it, expect } from "vitest";
 import { initial, validateStep, clean } from "./model";
 describe("onboarding safeguards", () => {
+  it("keeps adaptive answers only while relevant", () => {
+    const form = {
+      ...initial,
+      primary_goal: "beber água",
+      irregular: true,
+      water_anchor: "na pausa",
+      planning: "na véspera",
+    };
+    expect(clean(form)).toMatchObject({
+      water_anchor: "na pausa",
+      planning: "na véspera",
+    });
+    expect(
+      clean({ ...form, irregular: false, primary_goal: "organizar refeições" }),
+    ).toMatchObject({
+      water_anchor: "sem preferência",
+      planning: "sem preferência",
+    });
+  });
   it("blocks minors and refusal separately", () => {
     expect(validateStep(0, initial)).toContain("18 anos");
     expect(validateStep(0, { ...initial, adult: true })).toContain("aceite");

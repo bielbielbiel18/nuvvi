@@ -17,3 +17,9 @@
 
 - [x] Alinhar símbolo e letreiro e remover a chamada acima do título.
 - [x] Revisar avisos, navegação, perguntas, seleção e revisão do perfil. Conferir larguras de 320 a 1440 px.
+
+## 21/12/2026 · Diário e continuidade
+
+- [x] Implementar perguntas adaptativas, diário, exportação, código de transferência e formatos offline.
+- [ ] Validar teclado virtual e leitor de tela físicos.
+- [ ] Definir autenticação de produção, revisão jurídica, integrações externas e hospedagem dentro do orçamento.

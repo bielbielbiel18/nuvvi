@@ -7,3 +7,7 @@ Landing e onboarding → redesign Vital Intelligence → mascote e kit → futur
 ## 14/12/2026 · Marca e questionário
 
 Ajustes de marca e formulário concluídos. Validação com teclado virtual em aparelho físico permanece pendente.
+
+## 21/12/2026 · Diário e continuidade
+
+Questionário adaptativo e diário em demonstração. Próximos marcos incluem autenticação recuperável, proteção dos dados, homologação externa e hospedagem persistente após validação de orçamento e autorização.

@@ -2,6 +2,10 @@
 
 Primeiro sprint funcional: landing page, onboarding progressivo, perfis individuais em SQLite, revisão/edição, personalização determinística e conversa de demonstração. **Use apenas dados fictícios.** Não há Gemini, WhatsApp, agendamento, cobrança, n8n ou IA local ativos.
 
+## Diário e continuidade
+
+A demonstração inclui perguntas condicionais, plano diário por regras, registros de água, refeições e hábitos em /pronto, além de transferência opcional da sessão entre navegadores no mesmo servidor. Leia [Diário Nuvvi](docs/DIARIO.md) antes de migrar um ambiente existente.
+
 ## Executar neste computador
 
 As dependências já foram instaladas e as migrações executadas durante a implementação. Na raiz do projeto:

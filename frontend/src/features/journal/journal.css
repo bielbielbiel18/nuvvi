@@ -1,0 +1,339 @@
+.complete-page.shell {
+  padding-top: 28px;
+}
+.journal {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 22px;
+  margin-bottom: 24px;
+  color: var(--forest);
+  text-align: left;
+}
+.day-plan,
+.week {
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 32px;
+  min-width: 0;
+}
+.day-plan {
+  background:
+    radial-gradient(ellipse at top left, #23624f, transparent 63%),
+    var(--forest);
+  color: white;
+  overflow-wrap: anywhere;
+}
+.plan-heading,
+.week-head,
+.day-counter,
+.day-counter > div,
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plan-heading span,
+.week-head span {
+  font-weight: 600;
+  font-size: 14px;
+}
+.plan-heading span,
+.day-plan strong {
+  color: var(--lime);
+}
+.day-plan h1 {
+  font-size: clamp(38px, 4.3vw, 64px);
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  margin: 20px 0;
+  color: white;
+  max-width: 12ch;
+}
+.day-plan p {
+  color: #effaf3;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+.day-plan strong {
+  font-size: 15px;
+}
+.ideas {
+  border-top: 1px solid #ffffff42;
+  margin-top: 28px;
+  padding-top: 22px;
+}
+.ideas h2 {
+  font-size: 19px;
+  color: white;
+  margin-bottom: 14px;
+}
+.ideas p {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+.ideas p:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  left: 0;
+  top: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.week {
+  background: white;
+  border: 1px solid var(--line);
+}
+.week-head,
+.day-counter {
+  justify-content: space-between;
+}
+.week-head h2 {
+  font-size: clamp(25px, 2.6vw, 36px);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.week-head span {
+  color: var(--muted);
+  text-align: right;
+}
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin: 24px 0;
+}
+.week button {
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--forest);
+  border: 1px solid transparent;
+  background: var(--natural);
+  padding: 0;
+}
+.week button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.week button:hover:not(:disabled) {
+  border-color: var(--forest);
+}
+.week-days button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  border-radius: 18px;
+  min-height: 90px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.week-days b {
+  font-size: 21px;
+  line-height: 1.15;
+}
+.week-days svg,
+.week-days i {
+  height: 16px;
+  width: 16px;
+  stroke-width: 3;
+}
+.week-days i {
+  border-radius: 50%;
+  background: radial-gradient(circle, #749084 2px, transparent 3px);
+}
+.week-days button[aria-pressed="true"] {
+  background: var(--forest);
+  color: white;
+}
+.week-days button[aria-pressed="true"] svg {
+  color: var(--lime);
+}
+.week h3 {
+  font: 500 14px/1.5 var(--font-ui);
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.week .habit {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  background: #eff9dd;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+.habit span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #637d60;
+  background: white;
+  border-radius: 50%;
+  height: 28px;
+  width: 28px;
+  flex: none;
+}
+.habit[aria-pressed="true"] {
+  background: var(--lime);
+}
+.habit[aria-pressed="true"] span {
+  background: var(--forest);
+  color: white;
+}
+.day-counter {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.day-counter button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border-color: var(--line);
+}
+.day-counter button:last-child {
+  background: var(--forest);
+  color: white;
+}
+.day-counter svg,
+.habit svg {
+  width: 20px;
+  height: 20px;
+}
+.day-counter output {
+  min-width: 78px;
+  text-align: center;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.journal-note,
+.week [role="status"] {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+.week [role="status"] {
+  display: block;
+  min-height: 20px;
+  margin-top: 6px;
+  color: var(--forest);
+  font-weight: 600;
+}
+.transfer {
+  margin: 24px 0;
+  text-align: left;
+  color: var(--forest);
+  max-width: 690px;
+}
+.transfer summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.transfer p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.transfer input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 14px;
+  background: white;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 16px;
+  color: var(--forest);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week button {
+    transition:
+      background 0.18s,
+      color 0.18s,
+      border-color 0.18s;
+  }
+  .day-counter button:active {
+    transform: scale(0.95);
+  }
+}
+@media (max-width: 970px) {
+  .journal {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .day-plan h1 {
+    max-width: none;
+  }
+  .day-plan .ideas {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .complete-page.shell {
+    width: calc(100% - 24px);
+    padding-top: 12px;
+  }
+  .day-plan,
+  .week {
+    border-radius: 24px;
+    padding: 20px 16px;
+  }
+  .plan-heading img {
+    width: 52px;
+    height: 52px;
+  }
+  .day-plan h1 {
+    font-size: 32px;
+    margin: 12px 0;
+  }
+  .day-plan p,
+  .day-plan strong,
+  .day-counter {
+    font-size: 14px;
+  }
+  .week-head span {
+    font-size: 12px;
+  }
+  .week-days {
+    gap: 3px;
+    margin: 18px 0;
+  }
+  .week-days button {
+    border-radius: 12px;
+    min-height: 76px;
+    font-size: 11px;
+  }
+  .week-days b {
+    font-size: 17px;
+  }
+  .week .habit {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .day-counter,
+  .day-counter > div {
+    gap: 5px;
+  }
+  .day-counter output {
+    font-size: 14px;
+    min-width: 64px;
+  }
+}
+@media (max-width: 380px) {
+  .day-counter > div:first-child svg {
+    display: none;
+  }
+  .day-counter button {
+    width: 38px;
+    height: 42px;
+  }
+}

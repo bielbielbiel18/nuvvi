@@ -33,7 +33,7 @@ export default function Legal() {
           <p className="notice">
             <strong>Minuta — pendente de revisão jurídica.</strong>
             <br />
-            Versão 2026-11-v1 · 25 de novembro de 2026. Este texto não
+            Versão 2026-12-v2 · 21 de dezembro de 2026. Este texto não
             representa certificação de conformidade com a LGPD.
           </p>
           {privacy ? (
@@ -42,7 +42,9 @@ export default function Legal() {
               <p>
                 Somente perfis de demonstração com dados fictícios: apelido
                 opcional, fuso, objetivos não clínicos, rotina, preferências e
-                comunicação. A finalidade é testar cadastro, edição e
+                comunicação. O diário opcional registra data, volume de água,
+                número de refeições e conclusão do hábito a cada toque nos
+                controles. A finalidade é testar cadastro, edição e
                 personalização por regras.
               </p>
               <h2>Quando os dados são salvos</h2>
@@ -52,7 +54,11 @@ export default function Legal() {
                 permite acesso privado. O perfil só é salvo após consentimento,
                 confirmação 18+ e confirmação final de dados sintéticos.
                 Registramos versão, finalidade, estado e momento do aceite.
-                Preferências de lembretes têm aceite separado.
+                Preferências de lembretes têm aceite separado. A transferência
+                opcional usa um código de uso único, válido por até dez minutos.
+                Quem tiver o código poderá assumir a sessão e acessar o perfil.
+                A troca encerra o acesso anterior e mantém o vencimento
+                original.
               </p>
               <h2>Armazenamento e acesso</h2>
               <p>
