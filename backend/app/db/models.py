@@ -23,3 +23,20 @@ handoffs = Table('session_handoffs', metadata,
     Column('session_hash', String(64), ForeignKey('sessions.token_hash', ondelete='CASCADE'), primary_key=True),
     Column('code_hash', String(64), unique=True, nullable=False),
     Column('expires_at', Float, nullable=False))
+
+test_channels = Table('test_channels', metadata,
+    Column('user_id', String(36), ForeignKey('users.id', ondelete='CASCADE'), primary_key=True),
+    Column('session_hash', String(64), ForeignKey('sessions.token_hash', ondelete='CASCADE'), nullable=False),
+    Column('code_hash', String(64), unique=True),
+    Column('expires', Float, nullable=False),
+    Column('use_gemini', Integer, nullable=False),
+    Column('sender_hash', String(64), unique=True))
+
+provider_events = Table('provider_events', metadata,
+    Column('message_hash', String(64), primary_key=True),
+    Column('expires', Float, nullable=False))
+
+provider_calls = Table('provider_calls', metadata,
+    Column('provider', String(12), primary_key=True),
+    Column('day', String(10), primary_key=True),
+    Column('used', Integer, nullable=False))

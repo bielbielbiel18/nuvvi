@@ -17,13 +17,15 @@ def configuration(p: Profile, version: int) -> dict:
         'mode': 'synthetic_demo', 'clinical_advice': False,
     }
 
-def reply(config: dict, topic: str) -> str:
+def reply(config: dict, topic: str, suggestion: str | None = None) -> str:
     messages = {'organização': 'Uma ideia para organizar a rotina: reserve um momento para conferir o que já tem na cozinha antes de fazer sua lista de compras.', 'hidratação': 'Uma ideia para lembrar da água: deixe sua garrafa em um lugar visível durante as atividades do dia. Esta demonstração não define metas individuais.', 'como funciona': 'Esta conversa é uma simulação por regras, sem IA ou WhatsApp conectado. Suas escolhas de tom e tamanho orientam as respostas.'}
     if 'plan' in config:
         for theme, key in [('organização', 'organization'), ('hidratação', 'water')]:
             messages[theme] = config['plan'][key] + '.'
         if config['response_length'] == 'médio' and topic != 'como funciona':
             messages[topic] += ' Se os horários mudarem, use uma pausa como referência.' if config['routine']['irregular'] else ' Escolha um horário que já faça parte da sua rotina.'
+    if suggestion:
+        messages[topic] = suggestion
     prefixes = {'direto': '', 'motivacional': 'Um passo de cada vez. ', 'explicativo': 'Vamos entender juntos. ', 'leve': 'Vamos simplificar? ', 'técnico': 'Orientação geral de organização: '}
     result = prefixes[config['tone']] + messages[topic]
     if config['response_length'] == 'médio':

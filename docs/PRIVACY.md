@@ -1,10 +1,10 @@
 # Privacidade e limites operacionais
 
-Escopo: demonstração local com dados sintéticos e maiores de 18 anos. Nenhuma aprovação jurídica ou certificação LGPD é alegada. Textos públicos em `/privacidade` e `/termos` são minutas versionadas `2026-11-v1`.
+Escopo: demonstração local com dados sintéticos e maiores de 18 anos. Nenhuma aprovação jurídica ou certificação LGPD é alegada. Textos públicos em `/privacidade` e `/termos` são minutas versionadas `2026-12-v2`.
 
 Minimização: apelido opcional, fuso, objetivos não clínicos, rotina, hábitos e preferências. Não coletar peso, altura, data de nascimento exata, telefone, condições médicas ou alergias. Campos de texto têm limites e avisos. Não existe detector confiável de dados reais: a confirmação sintética e os avisos não tornam esta versão apta a coleta pública.
 
-Rascunho em RAM, perdido ao recarregar/sair. Sessão técnica não armazena respostas antes de consentimento. Perfil salvo apenas após revisão e aceite final. Mensagens do demo vêm de botões de tema; não há campo livre, envio de mídia ou armazenamento de conversa. Não há analytics nem APIs externas.
+Rascunho em RAM, perdido ao recarregar/sair. Sessão técnica não armazena respostas antes de consentimento. Perfil salvo apenas após revisão e aceite final. Mensagens do demo vêm de botões de tema; não há campo livre, envio de mídia ou armazenamento de conversa. Não há analytics. Os testes externos opcionais têm autorizações próprias e enviam somente os dados descritos em [Integrações](INTEGRATIONS.md).
 
 Direitos operacionais implementados: revisar, editar, exportar e excluir o próprio perfil na sessão. Lembretes são opcionais, desativados por padrão; ao recusar, dependências são limpas no servidor. Revogação de preferências é registrada em novo estado de consentimento. Excluir remove registros relacionados e invalida sessão/tokens, mas não elimina cópias do banco feitas fora da aplicação.
 

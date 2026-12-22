@@ -18,3 +18,7 @@ As FKs do usuário usam ON DELETE CASCADE. Excluir usuário elimina perfil, conf
 Não existem tabelas de conversas, memória, refeições, hidratação ou lembretes neste sprint: esses recursos não são implementados. Não há telefone nem identificador de WhatsApp real. Token bruto só aparece no JSON transitório da sessão autenticada; não é salvo, logado ou incluído em querystring. O vínculo fictício é sempre identificado como demo.
 
 Exportação retorna respostas, configuração, versão, histórico de consentimentos e estado do canal fictício; hashes internos e IDs são omitidos. A sessão é necessária para exportar/excluir. Sem sessão válida, o perfil não tem mecanismo de recuperação neste MVP.
+
+## 21/12/2026 · Integrações de teste
+
+Migração 003 adiciona test_channels, provider_events e provider_calls. Consulte [Integrações](INTEGRATIONS.md) para expiração, exclusão e limites.

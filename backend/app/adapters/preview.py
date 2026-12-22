@@ -1,4 +1,4 @@
-"""Offline contracts only. Never forward profile text or recipient identifiers."""
+"""Allowlisted context and text payloads. Never forward profile text or recipient identifiers."""
 from app.domain.schemas import Profile, DemoMessage
 
 

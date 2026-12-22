@@ -60,7 +60,7 @@ const questions = [
   ],
   [
     "Já posso conversar pelo WhatsApp?",
-    "A integração está nos planos. Hoje, você pode simular a conversa aqui no site, sem envio de mensagens ou lembretes externos.",
+    "A demonstração funciona aqui no site. O WhatsApp é opcional e restrito a um número de teste autorizado. Não enviamos lembretes.",
   ],
   [
     "Onde ficam meus dados?",

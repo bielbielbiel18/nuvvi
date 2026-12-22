@@ -1,3 +1,4 @@
+import { ProviderTests } from "../components/ProviderTests";
 import { Journal, type Plan } from "../features/journal/Journal";
 import { Transfer } from "../features/journal/Transfer";
 import { useEffect, useState } from "react";
@@ -222,6 +223,7 @@ export default function Complete() {
               )}
             </section>
           </div>
+          <ProviderTests />
           {error && (
             <p className="error" role="alert">
               {error}

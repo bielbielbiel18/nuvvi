@@ -64,9 +64,26 @@ export default function Legal() {
               <p>
                 Os dados ficam em SQLite no computador que executa o servidor. O
                 arquivo não é criptografado: quem tem acesso a ele pode ler os
-                dados. Não envie informações reais ou de saúde. A aplicação
-                local não faz cópias de segurança automáticas nem transmite
-                dados ao Gemini ou WhatsApp.
+                dados. Não envie informações reais ou de saúde. A aplicação não
+                faz cópias de segurança automáticas. A simulação local não envia
+                dados aos provedores.
+              </p>
+              <h2>Testes externos opcionais</h2>
+              <p>
+                Quando habilitados, dependem da sua confirmação separada. O
+                Google pode processar o tema e categorias fictícias de objetivo,
+                tom, tamanho e flexibilidade da rotina para selecionar uma
+                sugestão e melhorar seus serviços. Não enviamos ao Gemini
+                telefone, apelido, diário, mensagens ou campos de texto livre.
+              </p>
+              <p>
+                No teste do WhatsApp, a Meta processa o número, o código e as
+                mensagens. A Nuvvi mantém o número autorizado na configuração do
+                servidor, um identificador protegido do vínculo até o fim da
+                sessão e referências técnicas para evitar repetições. Não
+                armazena o conteúdo das mensagens. Desconecte em Meu perfil ou
+                envie sair. Excluir o perfil não remove o histórico da Meta ou
+                do Google.
               </p>
               <h2>Revisão, exportação e exclusão</h2>
               <p>
@@ -99,8 +116,9 @@ export default function Legal() {
               <p>
                 A Nuvvi não é profissional de saúde e não oferece diagnóstico,
                 tratamento, prescrição dietética, planos alimentares
-                personalizados ou promessa de resultados. A demonstração não
-                possui Gemini ou WhatsApp ativo.
+                personalizados ou promessa de resultados. O modo simulado é
+                local. Testes externos de Gemini e WhatsApp dependem de
+                configuração e autorização adicionais.
               </p>
               <h2>Custos e disponibilidade</h2>
               <p>

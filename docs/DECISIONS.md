@@ -13,3 +13,7 @@
 11. **Portabilidade de banco.** SQLAlchemy Core, JSON portátil e migração snapshot independente dos modelos. SQLite é o banco validado. Não declarar suporte PostgreSQL testado antes de executar migrações/testes nessa infraestrutura.
 12. **Retenção manual explícita.** Comando dry-run por padrão; nenhuma tarefa permanente do sistema instalada. Worker/agendamento futuro deve respeitar fuso e opt-in e não supor gratuidade de notificações.
 13. **Referência estética solicitada.** A revisão visual adota princípios de composição da AbacatePay, mantendo integralmente a identidade Nuvvi. Detalhes, componentes e limites em DESIGN.md. Não há incorporação de ativos ou alegações comerciais da referência.
+
+## 21/12/2026 · Integrações de teste
+
+A decisão 9 foi atualizada. Há transportes opcionais em ambiente privado de teste. O modo padrão continua sem rede. O Gemini escolhe uma ação de catálogo e a Meta só recebe respostas de teste a mensagens recentes.

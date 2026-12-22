@@ -11,3 +11,7 @@ Ajustes de marca e formulário concluídos. Validação com teclado virtual em a
 ## 21/12/2026 · Diário e continuidade
 
 Questionário adaptativo e diário em demonstração. Próximos marcos incluem autenticação recuperável, proteção dos dados, homologação externa e hospedagem persistente após validação de orçamento e autorização.
+
+## 21/12/2026 · Integrações de teste
+
+Conectores implementados para testes controlados. Para homologar faltam projeto Gemini sem faturamento, credenciais de teste Meta e callback HTTPS autorizado. Contas recuperáveis, validação física, revisão jurídica e hospedagem durável seguem pendentes.

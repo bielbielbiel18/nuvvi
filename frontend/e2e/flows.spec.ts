@@ -297,7 +297,7 @@ test("The Icon: cenários, âncoras, FAQ e entrada no cadastro", async ({
     await expect(page.locator("#" + anchor)).toBeInViewport();
   }
   await page.getByText("Já posso conversar pelo WhatsApp?").click();
-  await expect(page.getByText(/A integração está nos planos/)).toBeVisible();
+  await expect(page.getByText(/O WhatsApp é opcional/)).toBeVisible();
   await page.getByRole("link", { name: "Experimentar demonstração" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Antes de começar",

@@ -23,3 +23,8 @@
 - [x] Implementar perguntas adaptativas, diário, exportação, código de transferência e formatos offline.
 - [ ] Validar teclado virtual e leitor de tela físicos.
 - [ ] Definir autenticação de produção, revisão jurídica, integrações externas e hospedagem dentro do orçamento.
+
+## 21/12/2026 · Integrações de teste
+
+- [x] SDK oficial, cotas persistentes, mensagens restritas, validação Meta e painel de testes com consentimento.
+- [ ] Homologar com credenciais privadas após confirmar o custo zero. Nunca solicitar segredos no chat.

@@ -1,6 +1,6 @@
 # Nuvvi — Nutrição, Vida e Vitalidade
 
-Primeiro sprint funcional: landing page, onboarding progressivo, perfis individuais em SQLite, revisão/edição, personalização determinística e conversa de demonstração. **Use apenas dados fictícios.** Não há Gemini, WhatsApp, agendamento, cobrança, n8n ou IA local ativos.
+Primeiro sprint funcional: landing page, onboarding progressivo, perfis individuais em SQLite, revisão/edição, personalização determinística e conversa de demonstração. **Use apenas dados fictícios.** Gemini e WhatsApp são opcionais para testes privados e vêm desativados. Consulte [Integrações](docs/INTEGRATIONS.md). Não há agendamento, cobrança, n8n ou IA local ativos.
 
 ## Diário e continuidade
 

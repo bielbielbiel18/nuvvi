@@ -1,6 +1,6 @@
-# Retomada atual · Diário Nuvvi · 21/12/2026
+# Retomada atual · Integrações · 21/12/2026
 
-Priorize a versão atual de master com a migração 002. Leia docs/DIARIO.md. O portal privado do Cloud depende da sessão e precisa rodar a mesma revisão do GitHub. Mantenha dados fictícios e o banco existente ao atualizar. A instalação em ambiente novo segue abaixo.
+Priorize a versão atual de master com a migração 003. Instale as dependências de backend/requirements.lock. Leia docs/INTEGRATIONS.md e docs/DIARIO.md. O portal privado do Cloud depende da sessão e precisa rodar a mesma revisão do GitHub. Mantenha dados fictícios e o banco existente ao atualizar. A instalação em ambiente novo segue abaixo.
 
 ## Base V3 · 14/12/2026
 
@@ -27,3 +27,7 @@ Use /comecar para conferir o fluxo atualizado. As capturas form-1440.png e form-
 ## 21/12/2026 · Diário e continuidade
 
 Confira git status e a revisão antes de sincronizar. Leia docs/DIARIO.md. Preserve o DATABASE_URL da instância. A prévia precisa do build atual e da migração 002. Teste com python3 scripts/check_preview.py --port 3000 dentro do Cloud. Confira o portal autenticado à parte.
+
+## 21/12/2026 · Integrações de teste
+
+Comece pela revisão atual de master com migração 003. Leia [Integrações](INTEGRATIONS.md). Verifique scripts/check_integrations.py sem imprimir credenciais. Preserve os dados do diário e a prévia privada. Próxima ação externa depende de confirmação das contas e acesso ao webhook.

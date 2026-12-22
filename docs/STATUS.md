@@ -44,3 +44,9 @@ Marca alinhada, chamada removida e formulário revisto localmente. Vitest (9) e 
 Implementados questionário adaptativo, diário de sete dias, plano por regras, transferência temporária e formatos offline de integração. [Detalhes](DIARIO.md).
 
 Validação local em banco isolado com 31 testes de backend, 10 unitários de frontend e 10 fluxos de navegador aprovados. A implantação permanente segue pendente.
+
+## 21/12/2026 · Integrações de teste
+
+Testes externos implementados com as flags desligadas. Sem chamadas aos provedores, credenciais locais ou ativação de cobrança. Detalhes em [Integrações](INTEGRATIONS.md).
+
+Validação local em 21/12/2026 com banco temporário e rede dos provedores simulada. Passaram 40 testes pytest, 10 Vitest, 11 fluxos Playwright, build, pip check e verificação interna do servidor. Há dois avisos de depreciação do cliente de testes Python. O SDK serializou pedidos em HTTP simulado. Foram testados limites, recusas, aceite separado, replay, cancelamento, fluxo assinado, fallback e isolamento de rotas. Isso não confirma credenciais, gratuidade de uma conta específica, aceitação ou entrega de mensagens pelos provedores.

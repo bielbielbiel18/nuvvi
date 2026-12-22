@@ -43,3 +43,7 @@ Nenhum serviço pago adicional, integração real, agendamento ou publicação p
 ## 21/12/2026 · Diário e continuidade
 
 Após iniciar o servidor com a migração 002, execute `python3 scripts/check_preview.py --port 3000` dentro do ambiente. A verificação é interna e não autentica no portal público de entrada. Consulte [DIARIO.md](DIARIO.md).
+
+## 21/12/2026 · Integrações de teste
+
+Para esta versão reinstale o lock do backend antes de migrar para 003. Mantenha o portal privado e as quatro flags de provedores desativadas. O portal não deve ser usado como callback público da Meta.

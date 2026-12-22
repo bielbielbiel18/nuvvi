@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import select, insert, update, delete
 from sqlalchemy.exc import IntegrityError
-from app.api import journal, transfer
+from app.api import journal, transfer, providers
 from app.adapters.preview import gemini_context, whatsapp_preview
 from app.db.connection import make_engine
 from app.db.models import users, profiles, agents, sessions, consents, tokens, links, events
@@ -17,7 +17,7 @@ from app.domain.schemas import Profile, DemoMessage, Activation
 from app.domain.agent import configuration, reply
 from app.security.session import authenticate, digest, opaque
 
-def create_app(database_url=None):
+def create_app(database_url=None, *, provider_config=None, transport=None):
     app = FastAPI(title='Nuvvi API', docs_url=None, redoc_url=None)
     engine = make_engine(database_url or os.getenv('DATABASE_URL', 'sqlite:///./nuvvi.db'))
     app.state.engine = engine
@@ -27,7 +27,8 @@ def create_app(database_url=None):
     @app.middleware('http')
     async def guard(request: Request, call_next):
         if request.method in ('POST', 'PATCH', 'DELETE'):
-            if request.headers.get('origin') != origin:
+            signed_route = request.method == 'POST' and request.url.path == providers.WEBHOOK
+            if not signed_route and request.headers.get('origin') != origin:
                 return JSONResponse({'detail': 'Origem não autorizada.'}, status_code=403)
             bucket = limits[request.client.host if request.client else 'local']
             now = time.monotonic()
@@ -57,7 +58,7 @@ def create_app(database_url=None):
     def health():
         with engine.connect() as c:
             c.execute(select(sessions.c.token_hash).limit(1))
-        return {'status': 'ok', 'mode': 'demo', 'external_integrations': False}
+        return {'status': 'ok', 'mode': 'demo', 'external_integrations': app.state.providers.gemini_ready or app.state.providers.whatsapp_ready}
 
     @app.get('/api/session')
     def session(request: Request, response: Response):
@@ -146,6 +147,7 @@ def create_app(database_url=None):
             data['consents'] = [dict(r) for r in c.execute(select(consents.c.purpose, consents.c.text_version, consents.c.granted, consents.c.recorded_at).where(consents.c.user_id == uid)).mappings()]
             data['journal'] = journal.entries(c, uid)
             data['channel'] = link_status(request)
+            data['whatsapp_test_linked'] = providers.is_linked(c, uid)
             return JSONResponse(data, headers={'Content-Disposition': 'attachment; filename="nuvvi-demo.json"'})
 
     @app.delete('/api/me/data', status_code=204)
@@ -194,9 +196,5 @@ def create_app(database_url=None):
             preview = whatsapp_preview(reply(data['agent'], context['topic']))
             return {'reply': preview['text']['body'], 'mode': 'demo', 'stored': False, 'sent': False}
 
-    @app.api_route('/api/webhooks/whatsapp', methods=['GET', 'POST'])
-    def webhook():
-        raise HTTPException(503, 'Integração oficial desativada neste sprint.')
-
+    providers.register(app, engine, snapshot, provider_config, transport)
     return app
-
